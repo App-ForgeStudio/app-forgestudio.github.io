@@ -52,12 +52,12 @@ img{display:block}
 /* barra in alto */
 .bar{position:sticky;top:0;z-index:10;background:rgba(248,243,234,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(23,20,15,.06)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-weight:800;font-size:16px;letter-spacing:-.01em;text-decoration:none}
+.logo{font-weight:800;font-size:16px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;flex:none}
 .logo span{color:var(--blue)}
-.mini{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.mini{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 .mini a{display:block;border-radius:11px;transition:transform .2s}
 .mini a:hover{transform:translateY(-2px)}
-.mini img{width:36px;height:36px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.mini img{width:30px;height:30px;border-radius:9px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 
 /* apertura */
 .hero{text-align:center;padding:44px 0 8px}
@@ -159,7 +159,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .lang li a:hover{background:var(--paper)}
 .lang li a[aria-current]{background:#E7EFF9;color:var(--blue)}
 .lang li a span{color:var(--muted);font-weight:700;font-size:12px}
-@media (max-width:560px){.mini{display:none}}
+@media (max-width:800px){.mini{display:none}}
 .langnote{margin:12px auto 0;max-width:32em;font-size:14px;color:var(--muted);font-weight:500}
 :lang(ja) h1,:lang(zh) h1,:lang(hi) h1,:lang(ja) h2,:lang(zh) h2,:lang(hi) h2,:lang(ja) h3,:lang(zh) h3,:lang(hi) h3{letter-spacing:0;line-height:1.15}
 :lang(ja) h1,:lang(zh) h1{font-size:clamp(30px,8.4vw,58px)}
@@ -193,10 +193,10 @@ body{background:radial-gradient(1100px 600px at 50% -160px,#1A2850 0,rgba(26,40,
 .kicker:before,.kicker:after{content:"";width:36px;height:1px;background:currentColor;opacity:.4}
 h1{font-family:"Playfair Display",Georgia,serif;font-weight:800;letter-spacing:-.025em;line-height:.98;font-size:clamp(48px,12.5vw,88px);margin-top:24px}
 h1 em{font-style:italic;font-weight:700;color:var(--blue)}
-.fan{margin:34px 0 4px;height:auto;gap:clamp(4px,1.2vw,10px);flex-wrap:nowrap}
+.fan{margin:34px 0 4px;height:auto;gap:clamp(3px,1vw,8px);flex-wrap:nowrap}
 .fan a{margin:0;transform:none!important}
 .fan .f{animation:none}
-.fan img{width:clamp(24px,7vw,56px);height:clamp(24px,7vw,56px);border-radius:clamp(8px,2vw,13px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.45)}
+.fan img{width:clamp(18px,5.6vw,44px);height:clamp(18px,5.6vw,44px);border-radius:clamp(6px,1.6vw,10px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.45)}
 .fan a:hover{transform:translateY(-4px)!important}
 .hero .kicker{order:0}.hero h1{order:1}.hero .lead{order:2}.hero .fan{order:3}
 .lead{color:var(--muted)}
