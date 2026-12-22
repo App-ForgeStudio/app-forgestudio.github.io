@@ -12,7 +12,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://app-forgestudio.github.io/img/og/it.jpg">
-<meta name="theme-color" content="#0A0E19">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="img/appforge-64.png">
 <link rel="apple-touch-icon" href="img/appforge-180.png">
@@ -31,6 +31,7 @@
 <link rel="alternate" hreflang="zh-Hans" href="https://app-forgestudio.github.io/zh/">
 <link rel="alternate" hreflang="x-default" href="https://app-forgestudio.github.io/">
 <style>
+
 @font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
 @font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(fonts/inter-tight-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
@@ -39,611 +40,583 @@
 @font-face{font-family:"Inter Tight";font-weight:700;font-display:swap;src:url(fonts/inter-tight-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Inter Tight";font-weight:800;font-display:swap;src:url(fonts/inter-tight-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
 @font-face{font-family:"Inter Tight";font-weight:800;font-display:swap;src:url(fonts/inter-tight-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--vh:1vh}@supports(height:1svh){:root{--vh:1svh}}
+*{-webkit-tap-highlight-color:transparent}
+html{background:#000;-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;color:#f5f5f7;overflow-x:hidden;overflow-x:clip;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#page{transition:opacity .2s linear}#page.cut{opacity:0}
+a{color:#f5f5f7;text-decoration:none}a:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+.nav{position:sticky;top:0;z-index:30;height:52px;margin-bottom:-52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(16px,calc((100vw - 1120px)/2));background:rgba(0,0,0,.62);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid rgba(255,255,255,.1);font-size:13px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;white-space:nowrap}
+.brand img{width:28px;height:28px;border-radius:50%}
+.navr{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;font-weight:500;color:#f5f5f7;cursor:pointer;list-style:none}
+details{position:relative}summary::-webkit-details-marker{display:none}
+.menu{position:absolute;right:0;top:46px;background:#1d1d1f;border-radius:16px;padding:8px;width:210px;max-height:calc(var(--vh)*60);overflow:auto;box-shadow:0 20px 60px #000}
+.menu a{display:block;padding:11px 12px;border-radius:9px;font-size:14px}.menu a:hover{background:#333336}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#f5f5f7}
+.hero{height:calc(var(--vh)*100);min-height:560px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.orbit{position:absolute;left:50%;top:47%;width:0;height:0;perspective:2600px;transform-style:preserve-3d}
+.tilt{position:absolute;transform-style:preserve-3d;transform:rotateX(-23deg)}
+.ring{will-change:transform;position:absolute;transform-style:preserve-3d;animation:spin 46s linear infinite}
+.ring a{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);transform:rotateY(var(--a)) translateZ(var(--r));backface-visibility:visible}
+.ring img{width:100%;height:100%;border-radius:23%;display:block;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.ring{--s:clamp(52px,7.4vw,104px);--r:clamp(230px,43vw,610px)}
+@keyframes spin{to{transform:rotateY(-360deg)}}
+.htxt{position:relative;z-index:2;padding:0 20px;pointer-events:none;transform:translateZ(0)}
+.halo{position:absolute;left:50%;top:50%;width:900px;height:460px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(0,0,0,.94),rgba(0,0,0,.7) 60%,transparent);z-index:1;pointer-events:none}
+h1{margin:0;font-size:calc(clamp(50px,6.5vw,104px)*var(--hs));line-height:1;text-wrap:balance;letter-spacing:-.048em;font-weight:700}
+h1 span{display:block;animation:rise 1.3s cubic-bezier(.16,1,.3,1) both}
+h1 span+span{animation-delay:.18s;color:#a1a1a6}
+.sub{margin:22px auto 0;font-size:clamp(17px,1.8vw,24px);color:#d2d2d7;font-weight:500;animation:rise 1.3s .4s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.96)}}
+.down{position:absolute;bottom:22px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;z-index:3;display:grid;place-items:center;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+.say{height:calc(var(--vh)*220);position:relative}
+.sayin{position:sticky;top:0;height:calc(var(--vh)*100);display:flex;align-items:center;justify-content:center;padding:0 24px;box-sizing:border-box}
+.say p{margin:0;max-width:1020px;font-size:clamp(28px,4.4vw,62px);line-height:1.14;letter-spacing:-.03em;font-weight:700}
+.w{opacity:.16}
+.ch{height:calc(var(--vh)*180);position:relative}
+.stage{position:sticky;top:0;height:calc(var(--vh)*100);overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:40px;padding:52px max(24px,calc((100vw - 1200px)/2)) 0;box-sizing:border-box}
+.glow{position:absolute;width:90vw;height:90vw;left:35vw;top:calc(calc(var(--vh)*50) - 45vw);border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.26;pointer-events:none}
+.info{position:relative;z-index:2}
+.ic{display:flex;align-items:center;gap:16px}
+.ic img{width:72px;height:72px;border-radius:17px}
+.cat{margin:0;font-size:17px;font-weight:600;color:var(--c)}
+h2{margin:22px 0 0;font-size:clamp(44px,5.8vw,84px);line-height:1;letter-spacing:-.045em;font-weight:700}
+.desc{margin:18px 0 0;font-size:clamp(17px,1.6vw,22px);line-height:1.42;color:#a1a1a6;font-weight:500;max-width:30em}
+.desc b{color:#f5f5f7;font-weight:600}
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.feats li{font-size:13px;padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.08);color:#d2d2d7}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
+.cta img{height:44px;display:block}
+.soon{height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:9px;border:1px solid rgba(255,255,255,.25);font-size:14px;color:#d2d2d7}
+.note{font-size:12px;color:#86868b;width:100%}
+.shots{position:relative;z-index:1;height:min(calc(var(--vh)*78),760px);perspective:1600px}
+.shots span{position:absolute;left:50%;top:50%;height:100%;aspect-ratio:440/956;border-radius:28px;display:block;background:#141416;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12)}
+.shots img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.shots .p2:after,.shots .p3:after{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;opacity:.34}
+.live .shots span,.live .info,.live .glow{will-change:transform,opacity}
+.shots .p1{z-index:3;transform:translate(-50%,-50%)}
+.shots .p2{z-index:2;transform:translate(-50%,-50%) translateX(-68%) rotateY(18deg) rotate(-3deg) scale(.86)}
+.shots .p3{z-index:1;transform:translate(-50%,-50%) translateX(68%) rotateY(-18deg) rotate(3deg) scale(.86)}
+.shots.land span{height:auto;width:min(94%,660px);aspect-ratio:956/440;border-radius:20px}
+.shots.land .p2{transform:translate(-50%,-50%) translate(-4%,-72%) scale(.8)}
+.shots.land .p3{transform:translate(-50%,-50%) translate(4%,72%) scale(.8)}
 
-:root{--paper:#F8F3EA;--card:#FFFFFF;--ink:#17140F;--muted:#5E584D;--blue:#1F63AD}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
-a{color:inherit}
-img{display:block}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-#top{overflow-x:hidden;overflow-x:clip}
-
-/* barra in alto */
-.bar{position:sticky;top:0;z-index:10;background:rgba(248,243,234,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(23,20,15,.06)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-weight:800;font-size:16px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;flex:none}
-.logo span{color:var(--blue)}
-.mini{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-.mini a{display:block;border-radius:11px;transition:transform .2s}
-.mini a:hover{transform:translateY(-2px)}
-.mini img{width:30px;height:30px;border-radius:9px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-
-/* apertura */
-.hero{text-align:center;padding:44px 0 8px}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--blue)}
-.fan{display:flex;justify-content:center;margin:30px 0 26px;height:clamp(92px,26vw,118px)}
-.fan a{display:block;margin:0 -11px;border-radius:24px;transition:transform .25s}
-.fan img{width:clamp(50px,14vw,84px);height:clamp(50px,14vw,84px);border-radius:22px;box-shadow:0 14px 30px rgba(40,30,10,.20),0 0 0 3px var(--paper)}
-.fan a:nth-child(1){transform:rotate(-16deg) translateY(24px)}
-.fan a:nth-child(2){transform:rotate(-12deg) translateY(14px)}
-.fan a:nth-child(3){transform:rotate(-8deg) translateY(6px);z-index:2}
-.fan a:nth-child(4){transform:rotate(-4deg) translateY(2px);z-index:3}
-.fan a:nth-child(5){transform:rotate(0deg);z-index:4}
-.fan a:nth-child(6){transform:rotate(4deg) translateY(2px);z-index:3}
-.fan a:nth-child(7){transform:rotate(8deg) translateY(6px);z-index:2}
-.fan a:nth-child(8){transform:rotate(12deg) translateY(14px)}
-.fan a:nth-child(9){transform:rotate(16deg) translateY(24px)}
-.fan a:hover{transform:translateY(-10px) scale(1.06)!important;z-index:5}
-.fan .f{animation:float 5s ease-in-out infinite}
-.fan a:nth-child(2) .f{animation-delay:-1s}.fan a:nth-child(3) .f{animation-delay:-2s}.fan a:nth-child(4) .f{animation-delay:-3s}.fan a:nth-child(5) .f{animation-delay:-4s}.fan a:nth-child(6) .f{animation-delay:-5s}.fan a:nth-child(7) .f{animation-delay:-6s}.fan a:nth-child(8) .f{animation-delay:-7s}.fan a:nth-child(9) .f{animation-delay:-8s}
-@keyframes float{50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.fan .f{animation:none}}
-h1{margin:0;font-size:clamp(40px,10vw,68px);line-height:.98;letter-spacing:-.045em;font-weight:800}
-h1 em{font-style:normal;color:var(--blue)}
-.lead{margin:18px auto 0;max-width:28em;color:var(--muted);font-size:18px;font-weight:500}
-.android{display:inline-flex;gap:10px;align-items:flex-start;text-align:left;margin:22px auto 0;max-width:32em;padding:14px 18px;border-radius:20px;background:var(--card);font-size:15px;color:var(--muted);box-shadow:0 6px 20px rgba(60,40,10,.07)}
-.android b{color:var(--ink)}
-.dot{flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 4px rgba(61,220,132,.22)}
-.band{height:72px;margin:40px -16px 8px;background:url(img/banda.png) repeat-x center/auto 100%;opacity:.8}
-
-/* schede app */
-.app{--a:var(--blue);--t:#E7EFF9;position:relative;margin:28px 0;padding:26px 0 24px;border-radius:32px;background:linear-gradient(180deg,var(--t) 0,var(--card) 220px);box-shadow:0 22px 60px rgba(60,40,10,.09);overflow:hidden;scroll-margin-top:76px}
-.app.vtt{--a:#A8561F;--t:#F7EADF}.app.syl{--a:#6A4FC0;--t:#EEEAFA}.app.vault{--a:#1F4FCB;--t:#E5ECFC}.app.deck{--a:#7A5C00;--t:#FBF1CC}.app.pet{--a:#B4530F;--t:#FDEBDC}.app.gut{--a:#1F6B4F;--t:#E3F2EA}.app.terra{--a:#24507F;--t:#E4ECF6}.app.quiete{--a:#5E5880;--t:#EEEDF4}.app.marea{--a:#8A4F9E;--t:#F3EAF6}.app.sorso{--a:#1667C7;--t:#E4EFFC}.app.fuo{--a:#B4440B;--t:#FDE9DC}.app.giro{--a:#2F6B3A;--t:#E6F1E4}
-.num{position:absolute;right:18px;top:10px;font-size:clamp(52px,14vw,76px);z-index:0;font-weight:800;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:2px var(--a);opacity:.22}
-.top{position:relative;z-index:1;display:flex;gap:18px;align-items:center;padding:0 24px}
-.top img{width:88px;height:88px;border-radius:21px;flex:none;box-shadow:0 10px 24px rgba(0,0,0,.16)}
-.top h2{margin:0;font-size:30px;letter-spacing:-.03em;line-height:1.05}
-.cat{margin:6px 0 0;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--a)}
-.desc{margin:18px 24px 0;font-size:18px;font-weight:500;color:#2B2720}
-.desc b{font-weight:700;color:var(--a)}
-.deck .desc b{color:var(--ink);background:#F5D24B;padding:0 .18em;border-radius:5px}
-.feat{display:flex;flex-wrap:wrap;gap:8px;margin:16px 24px 0;padding:0;list-style:none}
-.feat li{padding:7px 12px;border-radius:999px;background:var(--t);color:var(--ink);font-size:14px;font-weight:600}
-.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 24px 10px;scroll-padding:0 24px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rail{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:2px;opacity:0;pointer-events:none;transition:opacity .4s}
+.rail.on{opacity:1;pointer-events:auto}
+.rail{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rail a{width:34px;height:34px;padding:5px;border:0;background:none;display:grid;place-items:center}
+.tip{position:absolute;right:calc(100% + 14px);top:0;padding:9px 15px;border-radius:99px;background:#f5f5f7;color:#000;font-size:15px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s}
+.tip.on{opacity:1}
+.rail img{pointer-events:none;width:24px;height:24px;border-radius:7px;display:block;opacity:.4;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .35s}
+.rail img.cur{opacity:1;transform:scale(1.45)}.rail.scrub img.cur{transform:none}.rail img.pick,.rail.scrub img.pick{opacity:1;transform:scale(1.6)}
+.end{min-height:calc(var(--vh)*90);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px;box-sizing:border-box}
+.end h3{margin:0;font-size:clamp(38px,6vw,84px);line-height:1.04;letter-spacing:-.045em}
+.end h3 span{display:block;color:#a1a1a6}
+.ig{margin-top:38px;min-height:52px;padding:0 30px;border-radius:99px;background:#f5f5f7;color:#000;display:inline-flex;align-items:center;font-weight:600;font-size:17px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.ig:hover{color:#000;transform:scale(1.06)}
+.foot{margin-top:40px;font-size:13px;color:#86868b}
+@media (max-width:820px),(max-height:560px),(orientation:portrait){
+.brand span{display:none}
+details{position:static}.menu{left:14px;right:14px;top:58px;width:auto;max-height:calc(var(--vh)*70);overscroll-behavior:contain;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.hero{min-height:0;justify-content:flex-start;padding-top:calc(52px + calc(var(--vh)*9));box-sizing:border-box}
+h1{font-size:calc(min(14.2vw,calc(var(--vh)*8.6))*var(--hm))}h1 span:first-child{max-width:7em;margin:0 auto}
+.sub{font-size:17px;max-width:19em;margin-top:16px}
+.halo{display:none}
+.orbit{top:71%;perspective:1100px}
+.ring{--s:min(21vw,calc(var(--vh)*12));--r:min(50vw,calc(var(--vh)*29))}
+.down{display:none}
+.say{height:calc(var(--vh)*190)}.say p{font-size:min(9vw,calc(var(--vh)*6.4))}
+.ch{height:auto;padding:44px 0 36px}
+.stage{position:relative;height:auto;display:block;padding:0;overflow:hidden}
+.glow{width:150vw;height:150vw;left:-25vw;top:90px}
+.info{padding:0 56px 0 22px}
+.ic{gap:12px}.ic img{width:56px;height:56px;border-radius:13px}
+h2{margin-top:14px;font-size:min(12.4vw,54px)}.desc{margin-top:12px;font-size:17px}
+.feats{margin-top:16px}.cta{margin-top:20px}
+.shots,.shots.land{height:auto;perspective:none;margin-top:26px;display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 22px;padding:4px 22px 26px;scrollbar-width:none}
 .shots::-webkit-scrollbar{display:none}
-.shots img{flex:none;width:58%;max-width:230px;border-radius:20px;scroll-snap-align:start;background:#eee;aspect-ratio:440/956;object-fit:cover;box-shadow:0 12px 28px rgba(40,30,10,.14);transition:transform .25s}
-.shots img:hover{transform:translateY(-4px)}
-.shots.land img{width:86%;max-width:440px;aspect-ratio:956/440}
-.hint{margin:2px 24px 0;font-size:13px;font-weight:600;color:var(--muted)}
-.cta{display:flex;flex-wrap:wrap;gap:10px;padding:18px 24px 0;align-items:stretch}
-.cta>.badge,.cta>.soon{flex:1 1 0;min-width:0;max-width:240px;gap:8px;padding:6px 10px;white-space:nowrap}
-.cta svg{width:20px;height:20px}
-.cta strong{font-size:16.5px!important}
-@media (max-width:359px){.cta strong{font-size:14px!important}.cta svg{width:16px;height:16px}.cta>.badge,.cta>.soon{padding:6px 8px;gap:6px}}
-.badge{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 14px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.badge:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.18)}
-.badge svg{width:24px;height:24px;flex:none}
-.badge small{display:block;font-size:11px;font-weight:600;opacity:.8;line-height:1.1}
-.badge strong{display:block;font-size:19px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
-.soon{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 14px;border-radius:14px;background:var(--t);color:var(--ink)}
-.soon small{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.1}
-.soon strong{display:block;font-size:19px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
-.soon .dot{margin:0}
-.note{flex-basis:100%;font-size:13px;font-weight:600;color:var(--muted)}
-
-/* chiusura */
-.end{text-align:center;padding:24px 0 64px}
-.end h3 em{font-style:normal;color:var(--blue)}
-.end h3{margin:0 0 16px;font-size:clamp(28px,7vw,40px);letter-spacing:-.04em;line-height:1.05}
-.ig{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
-.ig svg{width:20px;height:20px}
-.small{margin-top:22px;font-size:13px;color:var(--muted);font-weight:600}
-
-/* comparsa allo scorrimento */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
-@media (min-width:640px){.shots img{width:31%}.shots.land img{width:60%}.top img{width:100px;height:100px}.top h2{font-size:36px}}
-
-/* badge ufficiali */
-.cta{align-items:center;--bh:clamp(40px,calc((100vw - 90px)/6.7),46px)}
-.store{display:block;line-height:0;border-radius:calc(var(--bh)*.183);transition:transform .2s,box-shadow .2s}
-.store:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.18)}
-.store.apple img{height:var(--bh);width:auto;display:block}
-.store.gp{height:var(--bh);box-sizing:border-box;border:1px solid #A6A6A6;background:#000;overflow:hidden}
-.store.gp img{height:100%;width:auto;display:block}
-.soon2{height:var(--bh);box-sizing:border-box;border-radius:calc(var(--bh)*.183);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;background:var(--t);color:var(--ink);white-space:nowrap;flex:none}
-.soon2 small{display:block;font-size:calc(var(--bh)*.22);font-weight:600;color:var(--muted);line-height:1.1}
-.soon2 strong{display:block;font-size:calc(var(--bh)*.33);font-weight:700;line-height:1.1;letter-spacing:-.01em}
-.soon2 .dot{margin:0}
-
-/* lingue */
-.right{display:flex;align-items:center;gap:12px}
-.lang{position:relative}
-.lang summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;background:var(--card);box-shadow:0 2px 10px rgba(60,40,10,.10);font-weight:700;font-size:14px;cursor:pointer;user-select:none}
-.lang summary::-webkit-details-marker{display:none}
-.lang summary svg{width:18px;height:18px}
-.lang ul{position:absolute;right:0;top:48px;margin:0;padding:6px;list-style:none;min-width:210px;max-height:70vh;overflow:auto;background:var(--card);border-radius:16px;box-shadow:0 18px 50px rgba(40,30,10,.22);z-index:20}
-.lang li a{display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:600}
-.lang li a:hover{background:var(--paper)}
-.lang li a[aria-current]{background:#E7EFF9;color:var(--blue)}
-.lang li a span{color:var(--muted);font-weight:700;font-size:12px}
-@media (max-width:800px){.mini{display:none}}
-.langnote{margin:12px auto 0;max-width:32em;font-size:14px;color:var(--muted);font-weight:500}
-:lang(ja) h1,:lang(zh) h1,:lang(hi) h1,:lang(ja) h2,:lang(zh) h2,:lang(hi) h2,:lang(ja) h3,:lang(zh) h3,:lang(hi) h3{letter-spacing:0;line-height:1.15}
-:lang(ja) h1,:lang(zh) h1{font-size:clamp(30px,8.4vw,58px)}
-:lang(ja) .kicker,:lang(zh) .kicker,:lang(hi) .kicker,:lang(ja) .cat,:lang(zh) .cat,:lang(hi) .cat{letter-spacing:.08em}
-
-@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700 800;font-display:swap;src:url(fonts/playfair-display-latin-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700 800;font-display:swap;src:url(fonts/playfair-display-cyrillic-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700 800;font-display:swap;src:url(fonts/playfair-display-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700 800;font-display:swap;src:url(fonts/playfair-display-cyrillic-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo .lm{width:34px;height:34px;border-radius:9px}
-.logo .lt{color:var(--ink)}
-.logo .lt b{font-weight:inherit}
-.band{display:none}
-.rule{display:block;width:64px;height:2px;margin:34px auto 6px;border-radius:2px;background:linear-gradient(90deg,transparent,#5B8FFF,transparent)}
-h1,h2,h3{text-wrap:balance}.desc,.lead{text-wrap:pretty}
-body{-webkit-font-smoothing:antialiased}
-.app.rialto{--a:#86A9FF}.app.vtt{--a:#F2A774}.app.syl{--a:#B9A8FF}.app.vault{--a:#93AEFF}
-.app.deck{--a:#F5D24B}.app.pet{--a:#FFB27E}.app.gut{--a:#86D9B3}.app.terra{--a:#93B8E6}.app.quiete{--a:#C3BDEA}.app.marea{--a:#D9A6E8}.app.sorso{--a:#8CC4FF}.app.fuo{--a:#FF9A57}.app.giro{--a:#9AD88F}
-:root{--paper:#0A0E19;--card:#111829;--ink:#EEF1F7;--muted:#9AA4B8;--blue:#86A9FF}
-body{background:radial-gradient(1100px 600px at 50% -160px,#1A2850 0,rgba(26,40,80,0) 70%),#0A0E19;background-repeat:no-repeat;color:var(--ink)}
-.bar{background:rgba(10,14,25,.78);border-bottom:1px solid rgba(255,255,255,.07)}
-.logo .lm{box-shadow:0 0 0 1px rgba(201,207,219,.35)}
-.logo .lt{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:18px}
-.logo .lt b{color:var(--blue);font-style:italic}
-.mini img{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
-.hero{padding-top:48px;display:flex;flex-direction:column}
-.mark{order:-1;display:block;margin:0 auto 26px;width:132px;height:132px;border-radius:50%;box-shadow:0 0 0 1px rgba(201,207,219,.28),0 0 60px rgba(91,143,255,.26),0 24px 50px rgba(0,0,0,.5)}
-.kicker{display:flex;align-items:center;justify-content:center;gap:14px;color:#C9CFDB;letter-spacing:.38em;font-weight:600}
-.kicker:before,.kicker:after{content:"";width:36px;height:1px;background:currentColor;opacity:.4}
-h1{font-family:"Playfair Display",Georgia,serif;font-weight:800;letter-spacing:-.025em;line-height:.98;font-size:clamp(48px,12.5vw,88px);margin-top:24px}
-h1 em{font-style:italic;font-weight:700;color:var(--blue)}
-.fan{margin:34px 0 4px;height:auto;gap:clamp(3px,1vw,8px);flex-wrap:nowrap}
-.fan a{margin:0;transform:none!important}
-.fan .f{animation:none}
-.fan img{width:clamp(18px,5.6vw,44px);height:clamp(18px,5.6vw,44px);border-radius:clamp(6px,1.6vw,10px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.45)}
-.fan a:hover{transform:translateY(-4px)!important}
-.hero .kicker{order:0}.hero h1{order:1}.hero .lead{order:2}.hero .fan{order:3}
-.lead{color:var(--muted)}
-.app{background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 24px 60px rgba(0,0,0,.35);border-radius:28px}
-.app:before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--a)}
-.num{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;color:var(--a);-webkit-text-stroke:0;opacity:.2}
-.top img{box-shadow:0 10px 24px rgba(0,0,0,.45)}
-.top h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:-.01em}
-.desc{color:#D3D9E6}
-.feat li{background:transparent;color:#E3E8F2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-.shots img{background:#1A2234;box-shadow:0 12px 28px rgba(0,0,0,.4)}
-.soon2{background:rgba(255,255,255,.06);color:var(--ink)}
-.lang summary{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);color:var(--ink)}
-.lang ul{background:#151C2E;box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.08)}
-.lang li a:hover{background:rgba(255,255,255,.06)}
-.lang li a[aria-current]{background:rgba(134,169,255,.16);color:#A9C2FF}
-.end h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:-.015em}
-.end h3 em{font-style:italic;color:var(--blue)}
-.ig{background:#86A9FF;color:#0A0E19}
-.deck .desc b{color:#17140F}
-:lang(ja) em,:lang(zh) em,:lang(hi) em,:lang(ja) .end h3 em,:lang(zh) .end h3 em,:lang(hi) .end h3 em{font-style:normal}
-.hero .langnote{order:4}
+.shots span,.shots.land span{position:relative;left:auto;top:auto;flex:none;transform:none;scroll-snap-align:start;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.shots span{width:auto;height:min(132vw,calc(var(--vh)*74));border-radius:24px}
+.shots.land span{width:min(84vw,calc(var(--vh)*150));height:auto}
+.shots span.p1,.shots span.p2,.shots span.p3{transform:none!important}.shots .p1{order:1}.shots .p2{order:2}.shots .p3{order:3}
+.shots .p2:after,.shots .p3:after{display:none}
+.rail{--b:min(36px,calc((calc(var(--vh)*100) - 76px)/13));right:4px;top:calc(50% + 26px);gap:0;padding:4px 0;border-radius:99px;background:rgba(28,28,31,.88)}
+.rail a{width:38px;height:var(--b);padding:0}.rail img{width:min(24px,calc(var(--b) - 5px));height:min(24px,calc(var(--b) - 5px));opacity:.6}
+.rail.scrub img.pick{transform:translateX(-10px) scale(1.7)}.tip{right:calc(100% + 24px);font-size:17px;padding:11px 18px}
+.end{min-height:calc(var(--vh)*70);padding-bottom:110px}
+}
+@media (min-width:561px) and (max-height:560px){
+.hero{justify-content:center;padding:52px 20px 0}h1 span:first-child{max-width:none}.orbit{top:50%}.ring{--s:clamp(44px,calc(var(--vh)*13),64px);--r:min(44vw,calc(var(--vh)*88))}h1{font-size:calc(var(--vh)*11*var(--hs))}.sub{font-size:15px;margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){.ring,h1 span,.sub,.down{animation:none}}
+.hb{border:0;background:none;padding:0;cursor:pointer;min-height:44px;color:inherit}
+.menu .mi{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border:0;border-radius:10px;background:none;text-align:left;font-weight:600;font-size:14px;color:inherit;cursor:pointer}
+.menu .mi img{width:28px;height:28px;border-radius:7px;flex:none}
+.chev{display:block}
+.menu a[aria-current]{background:#333336}
+.rail a{width:34px;height:34px;display:grid;place-items:center}
+.shots .rest{display:none}
+.warm .rest{display:block;opacity:0;z-index:0;transform:translate(-50%,-50%) scale(.7)}
+.shots .p2,.shots .p3{cursor:pointer}
+.step span{transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .45s}
+.step span:after{transition:opacity .45s}
+.shots span:after{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;opacity:0;pointer-events:none}
+.shots .p2:after,.shots .p3:after{opacity:.34}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:10px}
+.ighint{margin:14px 0 0;font-size:13px;color:#a1a1a6}
+:lang(ja) h1,:lang(ja) h3,:lang(ja) .say p,:lang(zh) h1,:lang(zh) h3,:lang(zh) .say p{letter-spacing:-.01em;line-height:1.2}
+:lang(hi) h1,:lang(hi) h3,:lang(hi) .say p{letter-spacing:0;line-height:1.28}
+.w{white-space:pre-wrap}:lang(ja) .w,:lang(zh) .w{display:inline-block}
+@media (max-width:820px),(max-height:560px),(orientation:portrait){.shots .rest,.warm .rest{display:block;opacity:1;transform:none!important}.shots span{order:0!important}.shots span:after{display:none}.rail a{width:38px;height:var(--b)}}
 </style>
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-
-<nav class="bar" aria-label="Le app">
-  <div class="wrap">
-    <a class="logo" href="#top"><img class="lm" src="img/appforge-64.png" alt="" width="34" height="34"><span class="lt">App Forge <b>Studio</b></span></a>
-    <div class="right">
-    <ul class="mini">
-      <li><a href="#fuorigiri" aria-label="Fuorigiri"><img src="img/fuorigiri.png" alt=""></a></li>
-      <li><a href="#girolavori" aria-label="Girolavori"><img src="img/girolavori.png" alt=""></a></li>
-      <li><a href="#terraferma" aria-label="Terraferma"><img src="img/terraferma.png" alt=""></a></li>
-      <li><a href="#syllabus" aria-label="Syllabus Planner"><img src="img/syllabus.png" alt=""></a></li>
-      <li><a href="#rialto" aria-label="Rialto"><img src="img/rialto.png" alt=""></a></li>
-      <li><a href="#sorso" aria-label="Sorso"><img src="img/sorso.png" alt=""></a></li>
-      <li><a href="#marea" aria-label="Marea"><img src="img/marea.png" alt=""></a></li>
-      <li><a href="#mygut" aria-label="My Gut, My Way"><img src="img/mygut.png" alt=""></a></li>
-      <li><a href="#quiete" aria-label="Quiete"><img src="img/quiete.png" alt=""></a></li>
-      <li><a href="#petcare" aria-label="PetCare Family"><img src="img/petcare.png" alt=""></a></li>
-      <li><a href="#voicetotask" aria-label="VoiceToTask"><img src="img/voicetotask.png" alt=""></a></li>
-      <li><a href="#vault" aria-label="Vault Fiscale"><img src="img/vault.png" alt=""></a></li>
-      <li><a href="#decksleeve" aria-label="DeckSleeve"><img src="img/decksleeve.png" alt=""></a></li>
-    </ul>
-    <details class="lang">
-      <summary aria-label="Lingua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>IT</summary>
-      <ul>
-        <li><a href="./" hreflang="it" lang="it" aria-current="page">Italiano <span>IT</span></a></li>
-        <li><a href="en/" hreflang="en" lang="en">English <span>EN</span></a></li>
-        <li><a href="fr/" hreflang="fr" lang="fr">Français <span>FR</span></a></li>
-        <li><a href="es/" hreflang="es" lang="es">Español <span>ES</span></a></li>
-        <li><a href="de/" hreflang="de" lang="de">Deutsch <span>DE</span></a></li>
-        <li><a href="pt/" hreflang="pt-PT" lang="pt-PT">Português <span>PT</span></a></li>
-        <li><a href="pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil) <span>BR</span></a></li>
-        <li><a href="ru/" hreflang="ru" lang="ru">Русский <span>RU</span></a></li>
-        <li><a href="hi/" hreflang="hi" lang="hi">हिन्दी <span>HI</span></a></li>
-        <li><a href="sq/" hreflang="sq" lang="sq">Shqip <span>SQ</span></a></li>
-        <li><a href="ja/" hreflang="ja" lang="ja">日本語 <span>JA</span></a></li>
-        <li><a href="zh/" hreflang="zh-Hans" lang="zh-Hans">中文 <span>中文</span></a></li>
-      </ul>
-    </details>
-    </div>
-  </div>
-</nav>
-
-<div class="wrap" id="top">
-  <header class="hero">
-    <img class="mark" src="img/appforge.jpg" alt="App Forge Studio" width="132" height="132">
-    <div class="kicker">Le nostre app</div>
-    <div class="fan">
-      <a href="#fuorigiri" aria-label="Fuorigiri"><div class="f"><img src="img/fuorigiri.png" alt=""></div></a>
-      <a href="#girolavori" aria-label="Girolavori"><div class="f"><img src="img/girolavori.png" alt=""></div></a>
-      <a href="#terraferma" aria-label="Terraferma"><div class="f"><img src="img/terraferma.png" alt=""></div></a>
-      <a href="#syllabus" aria-label="Syllabus Planner"><div class="f"><img src="img/syllabus.png" alt=""></div></a>
-      <a href="#rialto" aria-label="Rialto"><div class="f"><img src="img/rialto.png" alt=""></div></a>
-      <a href="#sorso" aria-label="Sorso"><div class="f"><img src="img/sorso.png" alt=""></div></a>
-      <a href="#marea" aria-label="Marea"><div class="f"><img src="img/marea.png" alt=""></div></a>
-      <a href="#mygut" aria-label="My Gut, My Way"><div class="f"><img src="img/mygut.png" alt=""></div></a>
-      <a href="#quiete" aria-label="Quiete"><div class="f"><img src="img/quiete.png" alt=""></div></a>
-      <a href="#petcare" aria-label="PetCare Family"><div class="f"><img src="img/petcare.png" alt=""></div></a>
-      <a href="#voicetotask" aria-label="VoiceToTask"><div class="f"><img src="img/voicetotask.png" alt=""></div></a>
-      <a href="#vault" aria-label="Vault Fiscale"><div class="f"><img src="img/vault.png" alt=""></div></a>
-      <a href="#decksleeve" aria-label="DeckSleeve"><div class="f"><img src="img/decksleeve.png" alt=""></div></a>
-    </div>
-    <h1>Ogni giorno,<br><em>più semplice.</em></h1>
-    <p class="lead">Tredici app per iPhone: soldi, note vocali, studio, scontrini, carte collezionabili, animali di casa, cibo per la pancia, un gioco di strategia, un simulatore di motori, suoni per dormire, il ciclo mestruale, l'acqua da bere e i rapportini degli artigiani. Tutte gratis da provare.</p>
-  </header>
-  <span class="rule" aria-hidden="true"></span>
-
-  <main>
-    <section class="app fuo rv" id="fuorigiri">
-      <span class="num" aria-hidden="true">01</span>
-      <div class="top">
-        <img src="img/fuorigiri.png" alt="Icona di Fuorigiri">
-        <div><h2>Fuorigiri</h2><p class="cat">Simulatore di motori</p></div>
-      </div>
-      <p class="desc">Costruisci motori, tarali, mettili al banco prova e portali in pista. <b>Ogni pezzo si muove davvero</b>: pistoni, valvole, cinghie, rotori, eliche. Se spingi troppo, si rompe.</p>
-      <ul class="feat"><li>Decine di motori, dal V8 alla turbina a getto</li><li>Turbo, anticipo e cambio da tarare</li><li>Banco prova e pista di accelerazione</li><li>Niente pubblicità, niente account</li></ul>
-      <div class="shots land">
-        <img src="img/fuorigiri-1.jpg" alt="Fuorigiri · schermata 1" loading="lazy">
-        <img src="img/fuorigiri-2.jpg" alt="Fuorigiri · schermata 2" loading="lazy">
-        <img src="img/fuorigiri-3.jpg" alt="Fuorigiri · schermata 3" loading="lazy">
-        <img src="img/fuorigiri-4.jpg" alt="Fuorigiri · schermata 4" loading="lazy">
-        <img src="img/fuorigiri-5.jpg" alt="Fuorigiri · schermata 5" loading="lazy">
-        <img src="img/fuorigiri-6.jpg" alt="Fuorigiri · schermata 6" loading="lazy">
-        <img src="img/fuorigiri-7.jpg" alt="Fuorigiri · schermata 7" loading="lazy">
-      </div>
-      <p class="hint">Scorri le schermate →</p>
-      <div class="cta">
-        <a class="store apple" href="https://apps.apple.com/app/apple-store/id6847128318?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a>
-      </div>
-    </section>
-
-    <section class="app giro rv" id="girolavori">
-      <span class="num" aria-hidden="true">02</span>
-      <div class="top">
-        <img src="img/girolavori.png" alt="Icona di Girolavori">
-        <div><h2>Girolavori</h2><p class="cat">Rapportini e preventivi</p></div>
-      </div>
-      <p class="desc">Per chi lavora a casa dei clienti. Apri l'app e <b>sai chi chiamare oggi</b>, dove andare e chi ti deve pagare. Rapportini firmati e preventivi in PDF dal telefono, anche senza rete.</p>
-      <ul class="feat"><li>Scadenze con il messaggio WhatsApp già scritto</li><li>Rapportino firmato in tre passi</li><li>Preventivi in PDF con IVA</li><li>Nessun account, anche offline</li></ul>
-      <div class="shots">
-        <img src="img/girolavori-1.jpg" alt="Girolavori · schermata 1" loading="lazy">
-        <img src="img/girolavori-2.jpg" alt="Girolavori · schermata 2" loading="lazy">
-        <img src="img/girolavori-3.jpg" alt="Girolavori · schermata 3" loading="lazy">
-        <img src="img/girolavori-4.jpg" alt="Girolavori · schermata 4" loading="lazy">
-        <img src="img/girolavori-5.jpg" alt="Girolavori · schermata 5" loading="lazy">
-        <img src="img/girolavori-6.jpg" alt="Girolavori · schermata 6" loading="lazy">
-        <img src="img/girolavori-7.jpg" alt="Girolavori · schermata 7" loading="lazy">
-        <img src="img/girolavori-8.jpg" alt="Girolavori · schermata 8" loading="lazy">
-        <img src="img/girolavori-9.jpg" alt="Girolavori · schermata 9" loading="lazy">
-        <img src="img/girolavori-10.jpg" alt="Girolavori · schermata 10" loading="lazy">
-      </div>
-      <p class="hint">Scorri le schermate →</p>
-      <div class="cta">
-        <a class="store apple" href="https://apps.apple.com/app/apple-store/id6846250675?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a>
-      </div>
-    </section>
-
-    <section class="app terra rv" id="terraferma">
-      <span class="num" aria-hidden="true">03</span>
-      <div class="top">
-        <img src="img/terraferma.png" alt="Icona di Terraferma">
-        <div><h2>Terraferma</h2><p class="cat">Strategia e guerra</p></div>
-      </div>
-      <p class="desc">Strategia in tempo reale sulla mappa del mondo: parti da un paese e <b>conquisti il pianeta</b>, da solo contro i bot o in partita con gli amici. Funziona anche offline.</p>
-      <ul class="feat"><li>Mappa del mondo da conquistare</li><li>Partite con gli amici, fino a 4</li><li>Sfida del giorno e carte</li><li>Traguardi su Game Center</li></ul>
-      <div class="shots land">
-        <img src="img/terraferma-1.jpg" alt="Terraferma · schermata 1" loading="lazy">
-        <img src="img/terraferma-2.jpg" alt="Terraferma · schermata 2" loading="lazy">
-        <img src="img/terraferma-3.jpg" alt="Terraferma · schermata 3" loading="lazy">
-        <img src="img/terraferma-4.jpg" alt="Terraferma · schermata 4" loading="lazy">
-        <img src="img/terraferma-5.jpg" alt="Terraferma · schermata 5" loading="lazy">
-        <img src="img/terraferma-6.jpg" alt="Terraferma · schermata 6" loading="lazy">
-        <img src="img/terraferma-7.jpg" alt="Terraferma · schermata 7" loading="lazy">
-      </div>
-      <p class="hint">Scorri le schermate →</p>
-      <div class="cta">
-        <a class="store apple" href="https://apps.apple.com/app/apple-store/id6836996966?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a>
-        <span class="soon2" style="width:calc(var(--bh)*2.9916)"><span class="dot" aria-hidden="true"></span><span><small>Presto su</small><strong>Android</strong></span></span>
-      </div>
-    </section>
-
-    <section class="app syl rv" id="syllabus">
-      <span class="num" aria-hidden="true">04</span>
-      <div class="top">
-        <img src="img/syllabus.png" alt="Icona di Syllabus Planner">
-        <div><h2>Syllabus Planner</h2><p class="cat">Piano esami</p></div>
-      </div>
-      <p class="desc">Ti dice <b>cosa studiare oggi</b>, pagina per pagina. Salti un giorno? Il piano si rifà da solo.</p>
-      <ul class="feat"><li>Parte dalle date d'appello</li><li>Timer di studio</li><li>Gratis per un esame</li></ul>
-      <div class="shots">
-        <img src="img/syllabus-1.jpg" alt="Syllabus Planner · schermata 1" loading="lazy">
-        <img src="img/syllabus-2.jpg" alt="Syllabus Planner · schermata 2" loading="lazy">
-        <img src="img/syllabus-3.jpg" alt="Syllabus Planner · schermata 3" loading="lazy">
-        <img src="img/syllabus-4.jpg" alt="Syllabus Planner · schermata 4" loading="lazy">
-        <img src="img/syllabus-5.jpg" alt="Syllabus Planner · schermata 5" loading="lazy">
-        <img src="img/syllabus-6.jpg" alt="Syllabus Planner · schermata 6" loading="lazy">
-        <img src="img/syllabus-7.jpg" alt="Syllabus Planner · schermata 7" loading="lazy">
-        <img src="img/syllabus-8.jpg" alt="Syllabus Planner · schermata 8" loading="lazy">
-      </div>
-      <p class="hint">Scorri le schermate →</p>
-      <div class="cta">
-        <a class="store apple" href="https://apps.apple.com/app/apple-store/id6805177869?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a>
-        <a class="store gp" href="https://play.google.com/store/apps/details?id=com.nicolo.syllabusplanner"><img src="badges/gplay-it.png" alt="Disponibile su Google Play"></a>
-      </div>
-    </section>
-
-    <section class="app rialto rv" id="rialto">
-      <span class="num" aria-hidden="true">05</span>
-      <div class="top">
-        <img src="img/rialto.png" alt="Icona di Rialto">
-        <div><h2>Rialto</h2><p class="cat">Spese e investimenti</p></div>
-      </div>
-      <p class="desc">Spese, budget e patrimonio, <b>in un'app</b>. Paghi con Apple Pay e la spesa arriva in Rialto da confermare.</p>
-      <ul class="feat"><li>Budget dallo stipendio</li><li>Conti e contanti</li><li>ETF e crypto</li><li>Apple Watch</li></ul>
-      <div class="shots">
-        <img src="img/rialto-1.jpg" alt="Rialto · schermata 1" loading="lazy">
-        <img src="img/rialto-2.jpg" alt="Rialto · schermata 2" loading="lazy">
-        <img src="img/rialto-3.jpg" alt="Rialto · schermata 3" loading="lazy">
-        <img src="img/rialto-4.jpg" alt="Rialto · schermata 4" loading="lazy">
-        <img src="img/rialto-5.jpg" alt="Rialto · schermata 5" loading="lazy">
-        <img src="img/rialto-6.jpg" alt="Rialto · schermata 6" loading="lazy">
-        <img src="img/rialto-7.jpg" alt="Rialto · schermata 7" loading="lazy">
-        <img src="img/rialto-8.jpg" alt="Rialto · schermata 8" loading="lazy">
-        <img src="img/rialto-9.jpg" alt="Rialto · schermata 9" loading="lazy">
-        <img src="img/rialto-10.jpg" alt="Rialto · schermata 10" loading="lazy">
-      </div>
-      <p class="hint">Scorri le schermate →</p>
-      <div class="cta">
-        <a class="store apple" href="https://apps.apple.com/app/apple-store/id6804364683?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a>
-        <a class="store gp" href="https://play.google.com/store/apps/details?id=com.nicolo.rialto"><img src="badges/gplay-it.png" alt="Disponibile su Google Play"></a>
-      </div>
-    </section>
-
-    <section class="app sorso rv" id="sorso">
-      <span class="num" aria-hidden="true">06</span>
-      <div class="top">
-        <img src="img/sorso.png" alt="Icona di Sorso">
-        <div><h2>Sorso</h2><p class="cat">Bere acqua</p></div>
-      </div>
-      <p class="desc">Un tasto grande: lo tocchi ogni volta che bevi e <b>la giornata si riempie</b>. Promemoria che non disturbano, l'obiettivo giusto per te e quanto manca per arrivarci.</p>
-      <ul class="feat"><li>Un tocco per ogni bicchiere</li><li>Promemoria negli orari che scegli</li><li>Statistiche e 20 traguardi</li><li>Widget e Salute di Apple</li></ul>
-      <div class="shots">
-        <img src="img/sorso-1.jpg" alt="Sorso · schermata 1" loading="lazy">
-        <img src="img/sorso-2.jpg" alt="Sorso · schermata 2" loading="lazy">
-        <img src="img/sorso-3.jpg" alt="Sorso · schermata 3" loading="lazy">
-        <img src="img/sorso-4.jpg" alt="Sorso · schermata 4" loading="lazy">
-        <img src="img/sorso-5.jpg" alt="Sorso · schermata 5" loading="lazy">
-        <img src="img/sorso-6.jpg" alt="Sorso · schermata 6" loading="lazy">
-        <img src="img/sorso-7.jpg" alt="Sorso · schermata 7" loading="lazy">
-      </div>
-      <p class="hint">Scorri le schermate →</p>
-      <div class="cta">
-        <a class="store apple" href="https://apps.apple.com/app/apple-store/id6843752986?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a>
-      </div>
-    </section>
-
-    <section class="app marea rv" id="marea">
-      <span class="num" aria-hidden="true">07</span>
-      <div class="top">
-        <img src="img/marea.png" alt="Icona di Marea">
-        <div><h2>Marea</h2><p class="cat">Ciclo mestruale</p></div>
-      </div>
-      <p class="desc">Calendario del ciclo e dell'ovulazione che <b>resta sul tuo iPhone</b>: niente account, niente pubblicità, e iCloud solo se lo accendi tu. Segni flusso, sintomi e umore e vedi quando arrivano il prossimo ciclo e la finestra fertile.</p>
-      <ul class="feat"><li>Prossimo ciclo e finestra fertile</li><li>Diario di sintomi e umore</li><li>Blocco con Face ID</li><li>Domande sul ciclo, con le fonti</li></ul>
-      <div class="shots">
-        <img src="img/marea-1.jpg" alt="Marea · schermata 1" loading="lazy">
-        <img src="img/marea-2.jpg" alt="Marea · schermata 2" loading="lazy">
-        <img src="img/marea-3.jpg" alt="Marea · schermata 3" loading="lazy">
-        <img src="img/marea-4.jpg" alt="Marea · schermata 4" loading="lazy">
-        <img src="img/marea-5.jpg" alt="Marea · schermata 5" loading="lazy">
-        <img src="img/marea-6.jpg" alt="Marea · schermata 6" loading="lazy">
-        <img src="img/marea-7.jpg" alt="Marea · schermata 7" loading="lazy">
-        <img src="img/marea-8.jpg" alt="Marea · schermata 8" loading="lazy">
-      </div>
-      <p class="hint">Scorri le schermate →</p>
-      <div class="cta">
-        <a class="store apple" href="https://apps.apple.com/app/apple-store/id6836009447?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a>
-      </div>
-    </section>
-
-    <section class="app gut rv" id="mygut">
-      <span class="num" aria-hidden="true">08</span>
-      <div class="top">
-        <img src="img/mygut.png" alt="Icona di My Gut, My Way">
-        <div><h2>My Gut, My Way</h2><p class="cat">Cibo e pancia</p></div>
-      </div>
-      <p class="desc">Ricette e diario per chi segue una dieta amica dell'intestino: IBS, low FODMAP, reflusso. Scegli i cibi che tolleri e <b>ti propone cosa cucinare</b>; nel diario pasti e sintomi stanno uno accanto all'altro.</p>
-      <ul class="feat"><li>Ricette low FODMAP</li><li>Diario di pasti e sintomi</li><li>Etichette e menù scansionati</li><li>Riepilogo per il medico</li></ul>
-      <div class="shots">
-        <img src="img/mygut-1.jpg" alt="My Gut, My Way · schermata 1" loading="lazy">
-        <img src="img/mygut-2.jpg" alt="My Gut, My Way · schermata 2" loading="lazy">
-        <img src="img/mygut-3.jpg" alt="My Gut, My Way · schermata 3" loading="lazy">
-        <img src="img/mygut-4.jpg" alt="My Gut, My Way · schermata 4" loading="lazy">
-        <img src="img/mygut-5.jpg" alt="My Gut, My Way · schermata 5" loading="lazy">
-        <img src="img/mygut-6.jpg" alt="My Gut, My Way · schermata 6" loading="lazy">
-        <img src="img/mygut-7.jpg" alt="My Gut, My Way · schermata 7" loading="lazy">
-        <img src="img/mygut-8.jpg" alt="My Gut, My Way · schermata 8" loading="lazy">
-        <img src="img/mygut-9.jpg" alt="My Gut, My Way · schermata 9" loading="lazy">
-      </div>
-      <p class="hint">Scorri le schermate →</p>
-      <div class="cta">
-        <a class="store apple" href="https://apps.apple.com/app/apple-store/id6831183285?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a>
-        <span class="soon2" style="width:calc(var(--bh)*2.9916)"><span class="dot" aria-hidden="true"></span><span><small>Presto su</small><strong>Android</strong></span></span>
-      </div>
-    </section>
-
-    <section class="app quiete rv" id="quiete">
-      <span class="num" aria-hidden="true">09</span>
-      <div class="top">
-        <img src="img/quiete.png" alt="Icona di Quiete">
-        <div><h2>Quiete</h2><p class="cat">Relax e sonno</p></div>
-      </div>
-      <p class="desc">Battimenti binaurali, pioggia, mare e rumore marrone per <b>calmarti e dormire meglio</b>. Mescoli i suoni come vuoi, segui il respiro guidato e nel diario vedi quanta calma ti porta ogni sessione.</p>
-      <ul class="feat"><li>Battimenti binaurali e toni a 432 Hz</li><li>Mixer con pioggia, mare e rumori</li><li>Respiro guidato: quadrato, 4-7-8</li><li>Diario della calma e widget</li></ul>
-      <div class="shots">
-        <img src="img/quiete-1.jpg" alt="Quiete · schermata 1" loading="lazy">
-        <img src="img/quiete-2.jpg" alt="Quiete · schermata 2" loading="lazy">
-        <img src="img/quiete-3.jpg" alt="Quiete · schermata 3" loading="lazy">
-        <img src="img/quiete-4.jpg" alt="Quiete · schermata 4" loading="lazy">
-        <img src="img/quiete-5.jpg" alt="Quiete · schermata 5" loading="lazy">
-        <img src="img/quiete-6.jpg" alt="Quiete · schermata 6" loading="lazy">
-        <img src="img/quiete-7.jpg" alt="Quiete · schermata 7" loading="lazy">
-        <img src="img/quiete-8.jpg" alt="Quiete · schermata 8" loading="lazy">
-        <img src="img/quiete-9.jpg" alt="Quiete · schermata 9" loading="lazy">
-        <img src="img/quiete-10.jpg" alt="Quiete · schermata 10" loading="lazy">
-      </div>
-      <p class="hint">Scorri le schermate →</p>
-      <div class="cta">
-        <a class="store apple" href="https://apps.apple.com/app/apple-store/id6835136931?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a>
-        <span class="soon2" style="width:calc(var(--bh)*2.9916)"><span class="dot" aria-hidden="true"></span><span><small>Presto su</small><strong>Android</strong></span></span>
-      </div>
-    </section>
-
-    <section class="app pet rv" id="petcare">
-      <span class="num" aria-hidden="true">10</span>
-      <div class="top">
-        <img src="img/petcare.png" alt="Icona di PetCare Family">
-        <div><h2>PetCare Family</h2><p class="cat">Cura degli animali</p></div>
-      </div>
-      <p class="desc">Farmaci, vaccini e visite dal veterinario, <b>condivisi in famiglia</b>. Quando qualcuno segna una cura, la vedono tutti: nessuna dose data due volte, nessuna dimenticata.</p>
-      <ul class="feat"><li>Farmaci e vaccini</li><li>Visite dal veterinario</li><li>Spese per animale</li><li>Scheda d'emergenza</li></ul>
-      <div class="shots">
-        <img src="img/petcare-1.jpg" alt="PetCare Family · schermata 1" loading="lazy">
-        <img src="img/petcare-2.jpg" alt="PetCare Family · schermata 2" loading="lazy">
-        <img src="img/petcare-3.jpg" alt="PetCare Family · schermata 3" loading="lazy">
-        <img src="img/petcare-4.jpg" alt="PetCare Family · schermata 4" loading="lazy">
-        <img src="img/petcare-5.jpg" alt="PetCare Family · schermata 5" loading="lazy">
-        <img src="img/petcare-6.jpg" alt="PetCare Family · schermata 6" loading="lazy">
-        <img src="img/petcare-7.jpg" alt="PetCare Family · schermata 7" loading="lazy">
-        <img src="img/petcare-8.jpg" alt="PetCare Family · schermata 8" loading="lazy">
-      </div>
-      <p class="hint">Scorri le schermate →</p>
-      <div class="cta">
-        <a class="store apple" href="https://apps.apple.com/app/apple-store/id6829502896?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a>
-        <a class="store gp" href="https://play.google.com/store/apps/details?id=com.nicolo.petcarefamily"><img src="badges/gplay-it.png" alt="Disponibile su Google Play"></a>
-      </div>
-    </section>
-
-    <section class="app vtt rv" id="voicetotask">
-      <span class="num" aria-hidden="true">11</span>
-      <div class="top">
-        <img src="img/voicetotask.png" alt="Icona di VoiceToTask">
-        <div><h2>VoiceToTask</h2><p class="cat">Note vocali AI</p></div>
-      </div>
-      <p class="desc">Tu parli, <b>lei trova le cose da fare</b>. Trascrive sul telefono e niente diventa un task senza la tua conferma.</p>
-      <ul class="feat"><li>Trascrizione sul telefono</li><li>Task e scadenze</li><li>Riascolti la frase</li></ul>
-      <div class="shots">
-        <img src="img/voicetotask-1.jpg" alt="VoiceToTask · schermata 1" loading="lazy">
-        <img src="img/voicetotask-2.jpg" alt="VoiceToTask · schermata 2" loading="lazy">
-        <img src="img/voicetotask-3.jpg" alt="VoiceToTask · schermata 3" loading="lazy">
-        <img src="img/voicetotask-4.jpg" alt="VoiceToTask · schermata 4" loading="lazy">
-        <img src="img/voicetotask-5.jpg" alt="VoiceToTask · schermata 5" loading="lazy">
-        <img src="img/voicetotask-6.jpg" alt="VoiceToTask · schermata 6" loading="lazy">
-        <img src="img/voicetotask-7.jpg" alt="VoiceToTask · schermata 7" loading="lazy">
-        <img src="img/voicetotask-8.jpg" alt="VoiceToTask · schermata 8" loading="lazy">
-      </div>
-      <p class="hint">Scorri le schermate →</p>
-      <div class="cta">
-        <a class="store apple" href="https://apps.apple.com/app/apple-store/id6805474766?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a>
-        <a class="store gp" href="https://play.google.com/store/apps/details?id=com.nicolo.voicetotask"><img src="badges/gplay-it.png" alt="Disponibile su Google Play"></a>
-      </div>
-    </section>
-
-    <section class="app vault rv" id="vault">
-      <span class="num" aria-hidden="true">12</span>
-      <div class="top">
-        <img src="img/vault.png" alt="Icona di Vault Fiscale">
-        <div><h2>Vault Fiscale</h2><p class="cat">730 e garanzie</p></div>
-      </div>
-      <p class="desc">Gli scontrini del 730 e le garanzie, <b>in ordine da soli</b>. A giugno la cartella per il CAF è già pronta.</p>
-      <ul class="feat"><li>Scansioni lo scontrino</li><li>Spese detraibili</li><li>Avvisi sulle garanzie</li></ul>
-      <div class="shots">
-        <img src="img/vault-1.jpg" alt="Vault Fiscale · schermata 1" loading="lazy">
-        <img src="img/vault-2.jpg" alt="Vault Fiscale · schermata 2" loading="lazy">
-        <img src="img/vault-3.jpg" alt="Vault Fiscale · schermata 3" loading="lazy">
-        <img src="img/vault-4.jpg" alt="Vault Fiscale · schermata 4" loading="lazy">
-        <img src="img/vault-5.jpg" alt="Vault Fiscale · schermata 5" loading="lazy">
-        <img src="img/vault-6.jpg" alt="Vault Fiscale · schermata 6" loading="lazy">
-        <img src="img/vault-7.jpg" alt="Vault Fiscale · schermata 7" loading="lazy">
-        <img src="img/vault-8.jpg" alt="Vault Fiscale · schermata 8" loading="lazy">
-      </div>
-      <p class="hint">Scorri le schermate →</p>
-      <div class="cta">
-        <a class="store apple" href="https://apps.apple.com/app/apple-store/id6805537752?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a>
-        <a class="store gp" href="https://play.google.com/store/apps/details?id=com.nicolo.vaultfiscale"><img src="badges/gplay-it.png" alt="Disponibile su Google Play"></a>
-      </div>
-    </section>
-
-    <section class="app deck rv" id="decksleeve">
-      <span class="num" aria-hidden="true">13</span>
-      <div class="top">
-        <img src="img/decksleeve.png" alt="Icona di DeckSleeve">
-        <div><h2>DeckSleeve</h2><p class="cat">Scanner carte TCG</p></div>
-      </div>
-      <p class="desc">Inquadri la carta, <b>la riconosce</b>: nome, set, numero e prezzo di oggi.</p>
-      <ul class="feat"><li>Pokémon</li><li>Magic</li><li>Yu-Gi-Oh!</li><li>One Piece</li><li>Dragon Ball Super</li><li>10 scansioni gratis al giorno</li></ul>
-      <div class="shots">
-        <img src="img/decksleeve-1.jpg" alt="DeckSleeve · schermata 1" loading="lazy">
-        <img src="img/decksleeve-2.jpg" alt="DeckSleeve · schermata 2" loading="lazy">
-        <img src="img/decksleeve-3.jpg" alt="DeckSleeve · schermata 3" loading="lazy">
-        <img src="img/decksleeve-4.jpg" alt="DeckSleeve · schermata 4" loading="lazy">
-        <img src="img/decksleeve-5.jpg" alt="DeckSleeve · schermata 5" loading="lazy">
-        <img src="img/decksleeve-6.jpg" alt="DeckSleeve · schermata 6" loading="lazy">
-      </div>
-      <p class="hint">Scorri le schermate →</p>
-      <div class="cta">
-        <a class="store apple" href="https://apps.apple.com/app/apple-store/id6808454285?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a>
-        <a class="store gp" href="https://play.google.com/store/apps/details?id=com.nicolo.decksleeve"><img src="badges/gplay-it.png" alt="Disponibile su Google Play"></a>
-        <span class="note">App indipendente, non affiliata agli editori dei giochi.</span>
-      </div>
-    </section>
-  </main>
-
-  <span class="rule" aria-hidden="true"></span>
-  <footer class="end rv">
-    <h3>Altre app sono in cantiere.<br><em>Scoprile per primo.</em></h3>
-    <a class="ig" id="ig" href="https://www.instagram.com/app.forgestudio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Seguici su Instagram</a>
-    <p class="small" id="ighint" hidden>Se non si apre, chiudi questa pagina con la × in alto: torni al profilo.</p>
-    <p class="small">@app.forgestudio · AppForge Studio</p>
-  </footer>
+<div id="page">
+<nav class="nav" aria-label="Le app">
+<a class="brand hb" href="#top" data-home aria-label="AppForge Studio. Torna all&#x27;inizio"><img src="img/appforge-64.png" alt="" width="28" height="28"><span>AppForge Studio</span></a>
+<div class="navr">
+<details><summary class="pill">Le app</summary><div class="menu"><a class="mi" href="#fuorigiri" data-go="0"><img src="img/fuorigiri.png" alt="" width="28" height="28">Fuorigiri</a><a class="mi" href="#girolavori" data-go="1"><img src="img/girolavori.png" alt="" width="28" height="28">Girolavori</a><a class="mi" href="#terraferma" data-go="2"><img src="img/terraferma.png" alt="" width="28" height="28">Terraferma</a><a class="mi" href="#syllabus" data-go="3"><img src="img/syllabus.png" alt="" width="28" height="28">Syllabus Planner</a><a class="mi" href="#rialto" data-go="4"><img src="img/rialto.png" alt="" width="28" height="28">Rialto</a><a class="mi" href="#sorso" data-go="5"><img src="img/sorso.png" alt="" width="28" height="28">Sorso</a><a class="mi" href="#marea" data-go="6"><img src="img/marea.png" alt="" width="28" height="28">Marea</a><a class="mi" href="#mygut" data-go="7"><img src="img/mygut.png" alt="" width="28" height="28">My Gut, My Way</a><a class="mi" href="#quiete" data-go="8"><img src="img/quiete.png" alt="" width="28" height="28">Quiete</a><a class="mi" href="#petcare" data-go="9"><img src="img/petcare.png" alt="" width="28" height="28">PetCare Family</a><a class="mi" href="#voicetotask" data-go="10"><img src="img/voicetotask.png" alt="" width="28" height="28">VoiceToTask</a><a class="mi" href="#vault" data-go="11"><img src="img/vault.png" alt="" width="28" height="28">Vault Fiscale</a><a class="mi" href="#decksleeve" data-go="12"><img src="img/decksleeve.png" alt="" width="28" height="28">DeckSleeve</a></div></details>
+<details><summary class="pill" aria-label="Lingua">IT</summary><div class="menu"><a href="./" hreflang="it" lang="it" aria-current="page">Italiano</a><a href="en/" hreflang="en" lang="en">English</a><a href="fr/" hreflang="fr" lang="fr">Français</a><a href="es/" hreflang="es" lang="es">Español</a><a href="de/" hreflang="de" lang="de">Deutsch</a><a href="pt/" hreflang="pt-PT" lang="pt-PT">Português</a><a href="pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="ru/" hreflang="ru" lang="ru">Русский</a><a href="hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="sq/" hreflang="sq" lang="sq">Shqip</a><a href="ja/" hreflang="ja" lang="ja">日本語</a><a href="zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></div></details>
+<a class="pill" data-ig href="https://www.instagram.com/app.forgestudio/">Instagram</a>
 </div>
-
+<div class="bar" data-bar></div>
+</nav>
+<header class="hero" id="top" style="--hs:1.000;--hm:1.000">
+<div class="orbit" aria-hidden="true"><div class="tilt" data-tilt><div class="ring"><a style="--a:0.00deg"><img src="img/fuorigiri.png" alt=""></a><a style="--a:27.69deg"><img src="img/girolavori.png" alt=""></a><a style="--a:55.38deg"><img src="img/terraferma.png" alt=""></a><a style="--a:83.08deg"><img src="img/syllabus.png" alt=""></a><a style="--a:110.77deg"><img src="img/rialto.png" alt=""></a><a style="--a:138.46deg"><img src="img/sorso.png" alt=""></a><a style="--a:166.15deg"><img src="img/marea.png" alt=""></a><a style="--a:193.85deg"><img src="img/mygut.png" alt=""></a><a style="--a:221.54deg"><img src="img/quiete.png" alt=""></a><a style="--a:249.23deg"><img src="img/petcare.png" alt=""></a><a style="--a:276.92deg"><img src="img/voicetotask.png" alt=""></a><a style="--a:304.62deg"><img src="img/vault.png" alt=""></a><a style="--a:332.31deg"><img src="img/decksleeve.png" alt=""></a></div></div></div>
+<div class="halo"></div>
+<div class="htxt" data-htxt><h1><span>Un pensiero in meno.</span> <span>Tredici volte.</span></h1><p class="sub">App per iPhone, sei già su Android. Tutte gratis da provare.</p></div>
+<a class="down" href="#fuorigiri" data-go="0" aria-label="Le app"><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</header>
+<section class="say" data-say><div class="sayin"><p><span class="w">I </span><span class="w">conti </span><span class="w">a </span><span class="w">fine </span><span class="w">mese. </span><span class="w">L'idea </span><span class="w">che </span><span class="w">scappa. </span><span class="w">L'esame </span><span class="w">che </span><span class="w">si </span><span class="w">avvicina. </span><span class="w">La </span><span class="w">notte </span><span class="w">in </span><span class="w">cui </span><span class="w">non </span><span class="w">dormi. </span><span class="w">Per </span><span class="w">ognuno </span><span class="w">c'è </span><span class="w">un'app: </span><span class="w">la </span><span class="w">apri, </span><span class="w">risolvi, </span><span class="w">torni </span><span class="w">alla </span><span class="w">tua </span><span class="w">giornata. </span></p></div></section>
+<main>
+<section class="ch" id="fuorigiri" data-ch style="--c:#FF9A57">
+<div class="stage"><div class="glow"></div>
+<div class="info" data-info>
+<div class="ic"><img src="img/fuorigiri.png" alt="" width="72" height="72"><p class="cat">Simulatore di motori</p></div>
+<h2>Fuorigiri</h2>
+<p class="desc">Costruisci motori, tarali, mettili al banco prova e portali in pista. <b>Ogni pezzo si muove davvero</b>: pistoni, valvole, cinghie, rotori, eliche. Se spingi troppo, si rompe.</p>
+<ul class="feats"><li>Decine di motori, dal V8 alla turbina a getto</li><li>Turbo, anticipo e cambio da tarare</li><li>Banco prova e pista di accelerazione</li><li>Niente pubblicità, niente account</li></ul>
+<div class="cta"><a href="https://apps.apple.com/app/apple-store/id6847128318?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a><span class="soon">Presto su Android</span></div>
+</div>
+<div class="shots land" data-shots>
+<span class="p1"><img src="img/fuorigiri-1.jpg" alt="Fuorigiri · schermata 1" width="956" height="440" loading="lazy" decoding="async"></span>
+<span class="p2"><img src="img/fuorigiri-2.jpg" alt="Fuorigiri · schermata 2" width="956" height="440" loading="lazy" decoding="async"></span>
+<span class="p3"><img src="img/fuorigiri-3.jpg" alt="Fuorigiri · schermata 3" width="956" height="440" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/fuorigiri-4.jpg" alt="Fuorigiri · schermata 4" width="956" height="440" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/fuorigiri-5.jpg" alt="Fuorigiri · schermata 5" width="956" height="440" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/fuorigiri-6.jpg" alt="Fuorigiri · schermata 6" width="956" height="440" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/fuorigiri-7.jpg" alt="Fuorigiri · schermata 7" width="956" height="440" loading="lazy" decoding="async"></span>
+</div>
+</div>
+</section>
+<section class="ch" id="girolavori" data-ch style="--c:#9AD88F">
+<div class="stage"><div class="glow"></div>
+<div class="info" data-info>
+<div class="ic"><img src="img/girolavori.png" alt="" width="72" height="72"><p class="cat">Rapportini e preventivi</p></div>
+<h2>Girolavori</h2>
+<p class="desc">Per chi lavora a casa dei clienti. Apri l'app e <b>sai chi chiamare oggi</b>, dove andare e chi ti deve pagare. Rapportini firmati e preventivi in PDF dal telefono, anche senza rete.</p>
+<ul class="feats"><li>Scadenze con il messaggio WhatsApp già scritto</li><li>Rapportino firmato in tre passi</li><li>Preventivi in PDF con IVA</li><li>Nessun account, anche offline</li></ul>
+<div class="cta"><a href="https://apps.apple.com/app/apple-store/id6846250675?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a><span class="soon">Presto su Android</span></div>
+</div>
+<div class="shots" data-shots>
+<span class="p1"><img src="img/girolavori-1.jpg" alt="Girolavori · schermata 1" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p2"><img src="img/girolavori-2.jpg" alt="Girolavori · schermata 2" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p3"><img src="img/girolavori-3.jpg" alt="Girolavori · schermata 3" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/girolavori-4.jpg" alt="Girolavori · schermata 4" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/girolavori-5.jpg" alt="Girolavori · schermata 5" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/girolavori-6.jpg" alt="Girolavori · schermata 6" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/girolavori-7.jpg" alt="Girolavori · schermata 7" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/girolavori-8.jpg" alt="Girolavori · schermata 8" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/girolavori-9.jpg" alt="Girolavori · schermata 9" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/girolavori-10.jpg" alt="Girolavori · schermata 10" width="440" height="956" loading="lazy" decoding="async"></span>
+</div>
+</div>
+</section>
+<section class="ch" id="terraferma" data-ch style="--c:#7FB2F0">
+<div class="stage"><div class="glow"></div>
+<div class="info" data-info>
+<div class="ic"><img src="img/terraferma.png" alt="" width="72" height="72"><p class="cat">Strategia e guerra</p></div>
+<h2>Terraferma</h2>
+<p class="desc">Strategia in tempo reale sulla mappa del mondo: parti da un paese e <b>conquisti il pianeta</b>, da solo contro i bot o in partita con gli amici. Funziona anche offline.</p>
+<ul class="feats"><li>Mappa del mondo da conquistare</li><li>Partite con gli amici, fino a 4</li><li>Sfida del giorno e carte</li><li>Traguardi su Game Center</li></ul>
+<div class="cta"><a href="https://apps.apple.com/app/apple-store/id6836996966?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a><span class="soon">Presto su Android</span></div>
+</div>
+<div class="shots land" data-shots>
+<span class="p1"><img src="img/terraferma-1.jpg" alt="Terraferma · schermata 1" width="956" height="440" loading="lazy" decoding="async"></span>
+<span class="p2"><img src="img/terraferma-2.jpg" alt="Terraferma · schermata 2" width="956" height="440" loading="lazy" decoding="async"></span>
+<span class="p3"><img src="img/terraferma-3.jpg" alt="Terraferma · schermata 3" width="956" height="440" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/terraferma-4.jpg" alt="Terraferma · schermata 4" width="956" height="440" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/terraferma-5.jpg" alt="Terraferma · schermata 5" width="956" height="440" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/terraferma-6.jpg" alt="Terraferma · schermata 6" width="956" height="440" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/terraferma-7.jpg" alt="Terraferma · schermata 7" width="956" height="440" loading="lazy" decoding="async"></span>
+</div>
+</div>
+</section>
+<section class="ch" id="syllabus" data-ch style="--c:#B9A8FF">
+<div class="stage"><div class="glow"></div>
+<div class="info" data-info>
+<div class="ic"><img src="img/syllabus.png" alt="" width="72" height="72"><p class="cat">Piano esami</p></div>
+<h2>Syllabus Planner</h2>
+<p class="desc">Ti dice <b>cosa studiare oggi</b>, pagina per pagina. Salti un giorno? Il piano si rifà da solo.</p>
+<ul class="feats"><li>Parte dalle date d'appello</li><li>Timer di studio</li><li>Gratis per un esame</li></ul>
+<div class="cta"><a href="https://apps.apple.com/app/apple-store/id6805177869?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a><a href="https://play.google.com/store/apps/details?id=com.nicolo.syllabusplanner"><img src="badges/gplay-it.png" alt="Disponibile su Google Play"></a></div>
+</div>
+<div class="shots" data-shots>
+<span class="p1"><img src="img/syllabus-1.jpg" alt="Syllabus Planner · schermata 1" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p2"><img src="img/syllabus-2.jpg" alt="Syllabus Planner · schermata 2" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p3"><img src="img/syllabus-3.jpg" alt="Syllabus Planner · schermata 3" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/syllabus-4.jpg" alt="Syllabus Planner · schermata 4" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/syllabus-5.jpg" alt="Syllabus Planner · schermata 5" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/syllabus-6.jpg" alt="Syllabus Planner · schermata 6" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/syllabus-7.jpg" alt="Syllabus Planner · schermata 7" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/syllabus-8.jpg" alt="Syllabus Planner · schermata 8" width="440" height="956" loading="lazy" decoding="async"></span>
+</div>
+</div>
+</section>
+<section class="ch" id="rialto" data-ch style="--c:#86A9FF">
+<div class="stage"><div class="glow"></div>
+<div class="info" data-info>
+<div class="ic"><img src="img/rialto.png" alt="" width="72" height="72"><p class="cat">Spese e investimenti</p></div>
+<h2>Rialto</h2>
+<p class="desc">Spese, budget e patrimonio, <b>in un'app</b>. Paghi con Apple Pay e la spesa arriva in Rialto da confermare.</p>
+<ul class="feats"><li>Budget dallo stipendio</li><li>Conti e contanti</li><li>ETF e crypto</li><li>Apple Watch</li></ul>
+<div class="cta"><a href="https://apps.apple.com/app/apple-store/id6804364683?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a><a href="https://play.google.com/store/apps/details?id=com.nicolo.rialto"><img src="badges/gplay-it.png" alt="Disponibile su Google Play"></a></div>
+</div>
+<div class="shots" data-shots>
+<span class="p1"><img src="img/rialto-1.jpg" alt="Rialto · schermata 1" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p2"><img src="img/rialto-2.jpg" alt="Rialto · schermata 2" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p3"><img src="img/rialto-3.jpg" alt="Rialto · schermata 3" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/rialto-4.jpg" alt="Rialto · schermata 4" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/rialto-5.jpg" alt="Rialto · schermata 5" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/rialto-6.jpg" alt="Rialto · schermata 6" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/rialto-7.jpg" alt="Rialto · schermata 7" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/rialto-8.jpg" alt="Rialto · schermata 8" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/rialto-9.jpg" alt="Rialto · schermata 9" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/rialto-10.jpg" alt="Rialto · schermata 10" width="440" height="956" loading="lazy" decoding="async"></span>
+</div>
+</div>
+</section>
+<section class="ch" id="sorso" data-ch style="--c:#6CC0FF">
+<div class="stage"><div class="glow"></div>
+<div class="info" data-info>
+<div class="ic"><img src="img/sorso.png" alt="" width="72" height="72"><p class="cat">Bere acqua</p></div>
+<h2>Sorso</h2>
+<p class="desc">Un tasto grande: lo tocchi ogni volta che bevi e <b>la giornata si riempie</b>. Promemoria che non disturbano, l'obiettivo giusto per te e quanto manca per arrivarci.</p>
+<ul class="feats"><li>Un tocco per ogni bicchiere</li><li>Promemoria negli orari che scegli</li><li>Statistiche e 20 traguardi</li><li>Widget e Salute di Apple</li></ul>
+<div class="cta"><a href="https://apps.apple.com/app/apple-store/id6843752986?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a><span class="soon">Presto su Android</span></div>
+</div>
+<div class="shots" data-shots>
+<span class="p1"><img src="img/sorso-1.jpg" alt="Sorso · schermata 1" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p2"><img src="img/sorso-2.jpg" alt="Sorso · schermata 2" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p3"><img src="img/sorso-3.jpg" alt="Sorso · schermata 3" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/sorso-4.jpg" alt="Sorso · schermata 4" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/sorso-5.jpg" alt="Sorso · schermata 5" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/sorso-6.jpg" alt="Sorso · schermata 6" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/sorso-7.jpg" alt="Sorso · schermata 7" width="440" height="956" loading="lazy" decoding="async"></span>
+</div>
+</div>
+</section>
+<section class="ch" id="marea" data-ch style="--c:#D9A6E8">
+<div class="stage"><div class="glow"></div>
+<div class="info" data-info>
+<div class="ic"><img src="img/marea.png" alt="" width="72" height="72"><p class="cat">Ciclo mestruale</p></div>
+<h2>Marea</h2>
+<p class="desc">Calendario del ciclo e dell'ovulazione che <b>resta sul tuo iPhone</b>: niente account, niente pubblicità, e iCloud solo se lo accendi tu. Segni flusso, sintomi e umore e vedi quando arrivano il prossimo ciclo e la finestra fertile.</p>
+<ul class="feats"><li>Prossimo ciclo e finestra fertile</li><li>Diario di sintomi e umore</li><li>Blocco con Face ID</li><li>Domande sul ciclo, con le fonti</li></ul>
+<div class="cta"><a href="https://apps.apple.com/app/apple-store/id6836009447?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a><span class="soon">Presto su Android</span></div>
+</div>
+<div class="shots" data-shots>
+<span class="p1"><img src="img/marea-1.jpg" alt="Marea · schermata 1" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p2"><img src="img/marea-2.jpg" alt="Marea · schermata 2" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p3"><img src="img/marea-3.jpg" alt="Marea · schermata 3" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/marea-4.jpg" alt="Marea · schermata 4" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/marea-5.jpg" alt="Marea · schermata 5" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/marea-6.jpg" alt="Marea · schermata 6" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/marea-7.jpg" alt="Marea · schermata 7" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/marea-8.jpg" alt="Marea · schermata 8" width="440" height="956" loading="lazy" decoding="async"></span>
+</div>
+</div>
+</section>
+<section class="ch" id="mygut" data-ch style="--c:#86D9B3">
+<div class="stage"><div class="glow"></div>
+<div class="info" data-info>
+<div class="ic"><img src="img/mygut.png" alt="" width="72" height="72"><p class="cat">Cibo e pancia</p></div>
+<h2>My Gut, My Way</h2>
+<p class="desc">Ricette e diario per chi segue una dieta amica dell'intestino: IBS, low FODMAP, reflusso. Scegli i cibi che tolleri e <b>ti propone cosa cucinare</b>; nel diario pasti e sintomi stanno uno accanto all'altro.</p>
+<ul class="feats"><li>Ricette low FODMAP</li><li>Diario di pasti e sintomi</li><li>Etichette e menù scansionati</li><li>Riepilogo per il medico</li></ul>
+<div class="cta"><a href="https://apps.apple.com/app/apple-store/id6831183285?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a><span class="soon">Presto su Android</span></div>
+</div>
+<div class="shots" data-shots>
+<span class="p1"><img src="img/mygut-1.jpg" alt="My Gut, My Way · schermata 1" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p2"><img src="img/mygut-2.jpg" alt="My Gut, My Way · schermata 2" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p3"><img src="img/mygut-3.jpg" alt="My Gut, My Way · schermata 3" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/mygut-4.jpg" alt="My Gut, My Way · schermata 4" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/mygut-5.jpg" alt="My Gut, My Way · schermata 5" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/mygut-6.jpg" alt="My Gut, My Way · schermata 6" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/mygut-7.jpg" alt="My Gut, My Way · schermata 7" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/mygut-8.jpg" alt="My Gut, My Way · schermata 8" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/mygut-9.jpg" alt="My Gut, My Way · schermata 9" width="440" height="956" loading="lazy" decoding="async"></span>
+</div>
+</div>
+</section>
+<section class="ch" id="quiete" data-ch style="--c:#AFA6F2">
+<div class="stage"><div class="glow"></div>
+<div class="info" data-info>
+<div class="ic"><img src="img/quiete.png" alt="" width="72" height="72"><p class="cat">Relax e sonno</p></div>
+<h2>Quiete</h2>
+<p class="desc">Battimenti binaurali, pioggia, mare e rumore marrone per <b>calmarti e dormire meglio</b>. Mescoli i suoni come vuoi, segui il respiro guidato e nel diario vedi quanta calma ti porta ogni sessione.</p>
+<ul class="feats"><li>Battimenti binaurali e toni a 432 Hz</li><li>Mixer con pioggia, mare e rumori</li><li>Respiro guidato: quadrato, 4-7-8</li><li>Diario della calma e widget</li></ul>
+<div class="cta"><a href="https://apps.apple.com/app/apple-store/id6835136931?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a><span class="soon">Presto su Android</span></div>
+</div>
+<div class="shots" data-shots>
+<span class="p1"><img src="img/quiete-1.jpg" alt="Quiete · schermata 1" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p2"><img src="img/quiete-2.jpg" alt="Quiete · schermata 2" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p3"><img src="img/quiete-3.jpg" alt="Quiete · schermata 3" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/quiete-4.jpg" alt="Quiete · schermata 4" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/quiete-5.jpg" alt="Quiete · schermata 5" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/quiete-6.jpg" alt="Quiete · schermata 6" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/quiete-7.jpg" alt="Quiete · schermata 7" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/quiete-8.jpg" alt="Quiete · schermata 8" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/quiete-9.jpg" alt="Quiete · schermata 9" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/quiete-10.jpg" alt="Quiete · schermata 10" width="440" height="956" loading="lazy" decoding="async"></span>
+</div>
+</div>
+</section>
+<section class="ch" id="petcare" data-ch style="--c:#FFB27E">
+<div class="stage"><div class="glow"></div>
+<div class="info" data-info>
+<div class="ic"><img src="img/petcare.png" alt="" width="72" height="72"><p class="cat">Cura degli animali</p></div>
+<h2>PetCare Family</h2>
+<p class="desc">Farmaci, vaccini e visite dal veterinario, <b>condivisi in famiglia</b>. Quando qualcuno segna una cura, la vedono tutti: nessuna dose data due volte, nessuna dimenticata.</p>
+<ul class="feats"><li>Farmaci e vaccini</li><li>Visite dal veterinario</li><li>Spese per animale</li><li>Scheda d'emergenza</li></ul>
+<div class="cta"><a href="https://apps.apple.com/app/apple-store/id6829502896?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a><a href="https://play.google.com/store/apps/details?id=com.nicolo.petcarefamily"><img src="badges/gplay-it.png" alt="Disponibile su Google Play"></a></div>
+</div>
+<div class="shots" data-shots>
+<span class="p1"><img src="img/petcare-1.jpg" alt="PetCare Family · schermata 1" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p2"><img src="img/petcare-2.jpg" alt="PetCare Family · schermata 2" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p3"><img src="img/petcare-3.jpg" alt="PetCare Family · schermata 3" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/petcare-4.jpg" alt="PetCare Family · schermata 4" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/petcare-5.jpg" alt="PetCare Family · schermata 5" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/petcare-6.jpg" alt="PetCare Family · schermata 6" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/petcare-7.jpg" alt="PetCare Family · schermata 7" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/petcare-8.jpg" alt="PetCare Family · schermata 8" width="440" height="956" loading="lazy" decoding="async"></span>
+</div>
+</div>
+</section>
+<section class="ch" id="voicetotask" data-ch style="--c:#F2A774">
+<div class="stage"><div class="glow"></div>
+<div class="info" data-info>
+<div class="ic"><img src="img/voicetotask.png" alt="" width="72" height="72"><p class="cat">Note vocali AI</p></div>
+<h2>VoiceToTask</h2>
+<p class="desc">Tu parli, <b>lei trova le cose da fare</b>. Trascrive sul telefono e niente diventa un task senza la tua conferma.</p>
+<ul class="feats"><li>Trascrizione sul telefono</li><li>Task e scadenze</li><li>Riascolti la frase</li></ul>
+<div class="cta"><a href="https://apps.apple.com/app/apple-store/id6805474766?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a><a href="https://play.google.com/store/apps/details?id=com.nicolo.voicetotask"><img src="badges/gplay-it.png" alt="Disponibile su Google Play"></a></div>
+</div>
+<div class="shots" data-shots>
+<span class="p1"><img src="img/voicetotask-1.jpg" alt="VoiceToTask · schermata 1" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p2"><img src="img/voicetotask-2.jpg" alt="VoiceToTask · schermata 2" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p3"><img src="img/voicetotask-3.jpg" alt="VoiceToTask · schermata 3" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/voicetotask-4.jpg" alt="VoiceToTask · schermata 4" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/voicetotask-5.jpg" alt="VoiceToTask · schermata 5" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/voicetotask-6.jpg" alt="VoiceToTask · schermata 6" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/voicetotask-7.jpg" alt="VoiceToTask · schermata 7" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/voicetotask-8.jpg" alt="VoiceToTask · schermata 8" width="440" height="956" loading="lazy" decoding="async"></span>
+</div>
+</div>
+</section>
+<section class="ch" id="vault" data-ch style="--c:#93AEFF">
+<div class="stage"><div class="glow"></div>
+<div class="info" data-info>
+<div class="ic"><img src="img/vault.png" alt="" width="72" height="72"><p class="cat">730 e garanzie</p></div>
+<h2>Vault Fiscale</h2>
+<p class="desc">Gli scontrini del 730 e le garanzie, <b>in ordine da soli</b>. A giugno la cartella per il CAF è già pronta.</p>
+<ul class="feats"><li>Scansioni lo scontrino</li><li>Spese detraibili</li><li>Avvisi sulle garanzie</li></ul>
+<div class="cta"><a href="https://apps.apple.com/app/apple-store/id6805537752?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a><a href="https://play.google.com/store/apps/details?id=com.nicolo.vaultfiscale"><img src="badges/gplay-it.png" alt="Disponibile su Google Play"></a></div>
+</div>
+<div class="shots" data-shots>
+<span class="p1"><img src="img/vault-1.jpg" alt="Vault Fiscale · schermata 1" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p2"><img src="img/vault-2.jpg" alt="Vault Fiscale · schermata 2" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p3"><img src="img/vault-3.jpg" alt="Vault Fiscale · schermata 3" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/vault-4.jpg" alt="Vault Fiscale · schermata 4" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/vault-5.jpg" alt="Vault Fiscale · schermata 5" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/vault-6.jpg" alt="Vault Fiscale · schermata 6" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/vault-7.jpg" alt="Vault Fiscale · schermata 7" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/vault-8.jpg" alt="Vault Fiscale · schermata 8" width="440" height="956" loading="lazy" decoding="async"></span>
+</div>
+</div>
+</section>
+<section class="ch" id="decksleeve" data-ch style="--c:#F5D24B">
+<div class="stage"><div class="glow"></div>
+<div class="info" data-info>
+<div class="ic"><img src="img/decksleeve.png" alt="" width="72" height="72"><p class="cat">Scanner carte TCG</p></div>
+<h2>DeckSleeve</h2>
+<p class="desc">Inquadri la carta, <b>la riconosce</b>: nome, set, numero e prezzo di oggi.</p>
+<ul class="feats"><li>Pokémon</li><li>Magic</li><li>Yu-Gi-Oh!</li><li>One Piece</li><li>Dragon Ball Super</li><li>10 scansioni gratis al giorno</li></ul>
+<div class="cta"><a href="https://apps.apple.com/app/apple-store/id6808454285?pt=129348976&amp;ct=sito&amp;mt=8"><img src="badges/apple-it.svg" alt="Scarica su App Store"></a><a href="https://play.google.com/store/apps/details?id=com.nicolo.decksleeve"><img src="badges/gplay-it.png" alt="Disponibile su Google Play"></a><span class="note">App indipendente, non affiliata agli editori dei giochi.</span></div>
+</div>
+<div class="shots" data-shots>
+<span class="p1"><img src="img/decksleeve-1.jpg" alt="DeckSleeve · schermata 1" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p2"><img src="img/decksleeve-2.jpg" alt="DeckSleeve · schermata 2" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="p3"><img src="img/decksleeve-3.jpg" alt="DeckSleeve · schermata 3" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/decksleeve-4.jpg" alt="DeckSleeve · schermata 4" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/decksleeve-5.jpg" alt="DeckSleeve · schermata 5" width="440" height="956" loading="lazy" decoding="async"></span>
+<span class="rest"><img src="img/decksleeve-6.jpg" alt="DeckSleeve · schermata 6" width="440" height="956" loading="lazy" decoding="async"></span>
+</div>
+</div>
+</section>
+</main>
+<footer class="end">
+<h3>Altre app sono in cantiere.<span>Scoprile per primo.</span></h3>
+<a class="ig" data-ig href="https://www.instagram.com/app.forgestudio/">Seguici su Instagram</a>
+<p class="ighint" id="ighint" hidden>Se non si apre, chiudi questa pagina con la × in alto: torni al profilo.</p>
+<p class="foot">@app.forgestudio · AppForge Studio</p>
+</footer>
+</div>
+<div class="rail" data-rail>
+<a href="#fuorigiri" data-go="0" aria-label="Fuorigiri"><img src="img/fuorigiri.png" alt="" draggable="false"></a><a href="#girolavori" data-go="1" aria-label="Girolavori"><img src="img/girolavori.png" alt="" draggable="false"></a><a href="#terraferma" data-go="2" aria-label="Terraferma"><img src="img/terraferma.png" alt="" draggable="false"></a><a href="#syllabus" data-go="3" aria-label="Syllabus Planner"><img src="img/syllabus.png" alt="" draggable="false"></a><a href="#rialto" data-go="4" aria-label="Rialto"><img src="img/rialto.png" alt="" draggable="false"></a><a href="#sorso" data-go="5" aria-label="Sorso"><img src="img/sorso.png" alt="" draggable="false"></a><a href="#marea" data-go="6" aria-label="Marea"><img src="img/marea.png" alt="" draggable="false"></a><a href="#mygut" data-go="7" aria-label="My Gut, My Way"><img src="img/mygut.png" alt="" draggable="false"></a><a href="#quiete" data-go="8" aria-label="Quiete"><img src="img/quiete.png" alt="" draggable="false"></a><a href="#petcare" data-go="9" aria-label="PetCare Family"><img src="img/petcare.png" alt="" draggable="false"></a><a href="#voicetotask" data-go="10" aria-label="VoiceToTask"><img src="img/voicetotask.png" alt="" draggable="false"></a><a href="#vault" data-go="11" aria-label="Vault Fiscale"><img src="img/vault.png" alt="" draggable="false"></a><a href="#decksleeve" data-go="12" aria-label="DeckSleeve"><img src="img/decksleeve.png" alt="" draggable="false"></a>
+<span class="tip" data-tip aria-hidden="true"></span>
+</div>
 <script>
-(function(){
-  var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(e){io.observe(e)});
-})();
-  var ig=document.getElementById('ig');
-  if(ig && /Instagram/i.test(navigator.userAgent)){
-    ig.href='instagram://user?username=app.forgestudio';
-    var h=document.getElementById('ighint'); if(h) h.hidden=false;
+(function () {
+  var small = matchMedia('(max-width:820px),(max-height:560px),(orientation:portrait)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  var $ = function (q, r) { return (r || document).querySelector(q); }, $$ = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
+  var root = document.documentElement, page = $('#page'), main = $('main'), rail = $('[data-rail]'), tip = $('[data-tip]');
+  var say = $('[data-say]'), words = $$('.w'), bar = $('[data-bar]'), tilt = $('[data-tilt]'), txt = $('[data-htxt]'), dots = $$('img', rail), links = $$('a', rail);
+  var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+  var chs = $$('[data-ch]').map(function (el) {
+    var box = $('[data-shots]', el), sp = $$('span', box);
+    // order of the fan on large screens: front, right, ..., left
+    return { el: el, box: box, info: $('[data-info]', el), sp: sp, land: box.classList.contains('land'), ord: [0].concat(sp.map(function (_, i) { return i; }).slice(2), [1]), drawn: -1 };
+  });
+  var W, H, full, sayTop, sayH, raf = 0, before = 0, y = scrollY, now = null, cutT;
+
+  function measure() {
+    W = root.clientWidth; H = root.clientHeight; full = root.scrollHeight;
+    var o = scrollY, r = say.getBoundingClientRect(); sayTop = r.top + o; sayH = r.height;
+    chs.forEach(function (c) { var b = c.el.getBoundingClientRect(); c.top = b.top + o; c.height = b.height; c.drawn = -1; });
   }
-  var dl=document.querySelector('.lang');
-  document.addEventListener('click',function(e){if(dl.open && !dl.contains(e.target)) dl.open=false;});
+  function roles(c) {
+    c.sp.forEach(function (s, i) { var k = c.ord.indexOf(i); s.className = k === 0 ? 'p1' : k === 1 ? 'p3' : k === c.ord.length - 1 ? 'p2' : 'rest'; });
+  }
+  function draw(c, p) {
+    var q = 1 - p, set = function (el, v) { if (el) el.style.transform = v; }, mid = 'translate(-50%,-50%) ', n = c.ord.length;
+    c.info.style.opacity = Math.min(1, 0.1 + p * 1.5).toFixed(3); set(c.info, 'translate3d(0,' + (q * 46).toFixed(1) + 'px,0)');
+    if (small.matches) { set(c.box, 'translate3d(' + (q * 110).toFixed(1) + 'px,0,0)'); c.sp.forEach(function (s) { s.style.transform = ''; }); return; }
+    set(c.box, '');
+    var a = c.sp[c.ord[0]], d = c.sp[c.ord[1]], b = c.sp[c.ord[n - 1]];
+    for (var i = 2; i < n - 1; i++) c.sp[c.ord[i]].style.transform = '';
+    if (c.land) {
+      set(a, mid + 'scale(' + (0.86 + p * 0.14).toFixed(4) + ')');
+      set(b, mid + 'translate(' + (-4 * p).toFixed(2) + '%,' + (-72 * p).toFixed(2) + '%) scale(.8)');
+      set(d, mid + 'translate(' + (4 * p).toFixed(2) + '%,' + (72 * p).toFixed(2) + '%) scale(.8)');
+    } else {
+      set(a, mid + 'translate3d(0,' + (q * 120).toFixed(1) + 'px,0) scale(' + (0.86 + p * 0.14).toFixed(4) + ')');
+      set(b, mid + 'translateX(' + (-68 * p).toFixed(2) + '%) rotateY(' + (18 * p).toFixed(2) + 'deg) rotate(' + (-3 * p).toFixed(2) + 'deg) scale(.86)');
+      set(d, mid + 'translateX(' + (68 * p).toFixed(2) + '%) rotateY(' + (-18 * p).toFixed(2) + 'deg) rotate(' + (3 * p).toFixed(2) + 'deg) scale(.86)');
+    }
+  }
+  // each frame only writes transforms, eased towards the real scroll position
+  function frame(t) {
+    raf = 0;
+    var calm = still.matches, goal = Math.max(0, scrollY), dt = Math.min(50, t - before || 16); before = t;
+    if (calm || Math.abs(goal - y) > H * 1.5) y = goal; else y += (goal - y) * (1 - Math.exp(-dt / 70));
+    if (Math.abs(goal - y) < 0.3) y = goal;
+    bar.style.transform = 'scaleX(' + clamp(y / Math.max(1, full - H)).toFixed(4) + ')';
+    if (y < H * 1.2 && !calm) {
+      var k = y / H;
+      tilt.style.transform = 'rotateX(' + ((H >= W ? -14 : -23) - k * 30).toFixed(2) + 'deg) scale(' + (1 + k * 0.45).toFixed(4) + ')';
+      txt.style.opacity = clamp(1 - k * 1.5).toFixed(3); txt.style.transform = 'translate3d(0,' + (-k * 90).toFixed(1) + 'px,0)';
+    }
+    if (y > sayTop - H && y < sayTop + sayH) {
+      var g = calm ? 1 : clamp((H * 0.5 - (sayTop - y)) / (sayH - H * 0.8)), n = words.length;
+      words.forEach(function (w, i) { w.style.opacity = (0.16 + 0.84 * clamp(g * (n + 4) - i)).toFixed(3); });
+    }
+    var cur = -1;
+    chs.forEach(function (c, i) {
+      var top = c.top - y, near = top < H * 1.2 && top + c.height > -H * 0.2;
+      if (top < H * 0.5 && top + c.height > H * 0.5) cur = i;
+      if (near !== c.near) { c.near = near; c.el.classList.toggle('live', near); }
+      if (!near) return;
+      var p = small.matches ? clamp((H * 1.02 - top) / (H * 0.62)) : clamp((H * 0.7 - top) / (c.height * 0.55));
+      p = calm ? 1 : 1 - Math.pow(1 - p, 3);
+      if (Math.abs(p - c.drawn) > 0.0004 || (p === 1 && c.drawn !== 1)) { c.drawn = p; draw(c, p); }
+    });
+    if (cur !== now) { now = cur; rail.classList.toggle('on', cur >= 0); dots.forEach(function (m, i) { m.classList.toggle('cur', i === cur); }); }
+    if (y !== goal) wake();
+  }
+  function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+  function again() { measure(); wake(); }
+
+  // long trips cut through a short fade instead of racing past every chapter
+  function jump(top) {
+    if (still.matches) { scrollTo(0, top); return; }
+    if (Math.abs(top - scrollY) < H * 2.2) { scrollTo({ top: top, behavior: 'smooth' }); return; }
+    page.classList.add('cut'); clearTimeout(cutT);
+    cutT = setTimeout(function () { scrollTo(0, top); requestAnimationFrame(function () { page.classList.remove('cut'); }); }, 210);
+  }
+  function go(i) {
+    measure(); var c = chs[i];
+    jump(small.matches ? c.top - 40 : c.top + (c.height - H) * 0.75);
+    try { history.replaceState(null, '', '#' + c.el.id); } catch (e) {}
+  }
+
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', again); addEventListener('load', again);
+  if ('ResizeObserver' in window) new ResizeObserver(again).observe(main);
+  document.addEventListener('click', function (e) {
+    $$('details[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+    var a = e.target.closest('[data-go],[data-home]'); if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); var d = a.closest('details'); if (d) d.open = false;
+    if (rail.contains(a) && e.detail > 0) return; // taps on the column are handled below
+    if (a.hasAttribute('data-home')) { jump(0); try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {} } else go(+a.getAttribute('data-go'));
+  });
+
+  // side column: tap an icon, or slide along it and let go
+  var at = null, slide = false;
+  function point(e) {
+    var a = links[0].getBoundingClientRect(), z = links[links.length - 1].getBoundingClientRect();
+    var i = Math.max(0, Math.min(links.length - 1, Math.floor((e.clientY - a.top) / (z.bottom - a.top) * links.length)));
+    if (i === at) return; at = i;
+    dots.forEach(function (m, k) { m.classList.toggle('pick', k === i); });
+    tip.textContent = links[i].getAttribute('aria-label');
+    tip.style.transform = 'translateY(' + (links[i].offsetTop + links[i].offsetHeight / 2 - tip.offsetHeight / 2) + 'px)'; tip.classList.add('on');
+  }
+  function unpoint() { at = null; slide = false; rail.classList.remove('scrub'); dots.forEach(function (m) { m.classList.remove('pick'); }); tip.classList.remove('on'); }
+  rail.addEventListener('pointerdown', function (e) { if (e.button > 0) return; slide = true; rail.setPointerCapture(e.pointerId); rail.classList.add('scrub'); point(e); });
+  rail.addEventListener('pointermove', function (e) { if (slide || e.pointerType === 'mouse') point(e); });
+  rail.addEventListener('pointerup', function () { var i = at, ok = slide; unpoint(); if (ok && i !== null) go(i); });
+  rail.addEventListener('pointercancel', unpoint); rail.addEventListener('pointerleave', unpoint);
+  rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  rail.addEventListener('contextmenu', function (e) { if (slide) e.preventDefault(); });
+
+  // large screens: a click on a side screenshot brings it to the front
+  chs.forEach(function (c) {
+    c.box.addEventListener('pointerenter', function () { c.box.classList.add('warm'); });
+    c.box.addEventListener('click', function (e) {
+      if (small.matches) return; var s = e.target.closest('span'); if (!s) return;
+      if (s.classList.contains('p3')) c.ord.push(c.ord.shift()); else if (s.classList.contains('p2')) c.ord.unshift(c.ord.pop()); else return;
+      c.box.classList.add('step'); roles(c); draw(c, c.drawn < 0 ? 1 : c.drawn);
+      clearTimeout(c.t); c.t = setTimeout(function () { c.box.classList.remove('step'); }, 650);
+    });
+  });
+  again();
+
+  if (/Instagram/i.test(navigator.userAgent)) {
+    $$('[data-ig]').forEach(function (a) { a.href = 'instagram://user?username=app.forgestudio'; });
+    $('#ighint').hidden = false;
+  }
   // Codice di campagna dei pulsanti App Store: ct=sito, ct=reddit se si arriva da Reddit.
-  try{
-    var host=(document.referrer||'').split('/')[2]||'';
-    var src=(/[?&](utm_source|ref)=reddit\b/i.test(location.search)||/(^|\.)(reddit\.com|redd\.it)$/i.test(host)||/Reddit/i.test(navigator.userAgent))?'reddit':null;
-    try{ if(src) sessionStorage.setItem('ct',src); else src=sessionStorage.getItem('ct'); }catch(e){}
-    if(src) document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function(a){a.href=a.href.replace('ct=sito','ct='+src);});
-  }catch(e){}
+  try {
+    var host = (document.referrer || '').split('/')[2] || '';
+    var src = (/[?&](utm_source|ref)=reddit\b/i.test(location.search) || /(^|\.)(reddit\.com|redd\.it)$/i.test(host) || /Reddit/i.test(navigator.userAgent)) ? 'reddit' : null;
+    try { if (src) sessionStorage.setItem('ct', src); else src = sessionStorage.getItem('ct'); } catch (e) {}
+    if (src) $$('a[href*="apps.apple.com"]').forEach(function (a) { a.href = a.href.replace('ct=sito', 'ct=' + src); });
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
